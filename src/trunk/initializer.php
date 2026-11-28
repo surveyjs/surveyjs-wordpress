@@ -331,7 +331,8 @@ JS;
     public function enqueue_preview_assets() {
         wp_enqueue_style('wps-survey-override-css');
         wp_enqueue_style('wps-front--wordpress.css');
-        wp_add_inline_style('wps-front--wordpress.css', '.wp-sjs-preview-page__main{padding-block:24px}.wp-sjs-preview__run-again{display:block;margin:16px auto}');
+        wp_enqueue_style('buttons');
+        wp_add_inline_style('wps-front--wordpress.css', '.wp-sjs-preview-page__main{padding-block:24px}.wp-sjs-preview__run-again{--wp-admin-theme-color:initial;--wp-admin-theme-color--rgb:initial;--wp-admin-theme-color-darker-20:initial;display:flex;justify-content:center;margin:16px 0}');
         wp_register_script('wps-front--survey.i18n.min.js', plugins_url('libs/library/survey.i18n.min.js', __FILE__), array('wps-front--survey.core.min.js'));
         wp_enqueue_script('wps-front--preview.js', plugins_url('editor/preview.js', __FILE__), array('wps-front--survey-js-ui.min.js', 'wps-front--survey.i18n.min.js', 'wps-front--wordpress.js', self::MARKDOWN_SCRIPT, self::MARKDOWN_HANDLER_SCRIPT), self::asset_version('editor/preview.js'), true);
         $preview = array(

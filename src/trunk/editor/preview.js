@@ -8,6 +8,7 @@
     const siteVariable = /var\(--(sjs-wp-|ast-|global-palette|e-global-|wp--preset--)|inherit|currentColor/;
     const SCROLL_OFFSET = 16;
     let lastMessage = null;
+    let runAgainBar = null;
 
     function withTransparentBackground(theme) {
         const cssVariables = Object.assign({}, theme && theme.cssVariables, {
@@ -22,6 +23,7 @@
 
     function render(message) {
         lastMessage = message;
+        if (runAgainBar) runAgainBar.remove();
         const model = new Survey.Model(message.json);
         model.showInvisibleElements = Boolean(message.showInvisibleElements);
         if (surveyjsPreview.locale && !(message.json && message.json.locale)) {
@@ -35,10 +37,14 @@
         model.onComplete.add(() => {
             const runAgain = document.createElement("button");
             runAgain.type = "button";
-            runAgain.className = "wp-element-button wp-sjs-preview__run-again";
+            runAgain.className = "button";
             runAgain.textContent = surveyjsPreview.runAgain;
             runAgain.addEventListener("click", () => render(lastMessage));
-            container.append(runAgain);
+            runAgainBar = document.createElement("div");
+            runAgainBar.className = "wp-core-ui wp-sjs-preview__run-again";
+            runAgainBar.append(runAgain);
+            // Outside the form container: its isolated styles revert every element inside it to browser defaults.
+            container.after(runAgainBar);
         });
         const adaptive = message.themeMode === "adaptive";
         if (!adaptive && message.transparentBackground) {
