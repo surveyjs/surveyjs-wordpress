@@ -267,6 +267,33 @@ test.describe("JSON editor", () => {
     await expect(page).toHaveURL(new RegExp(`page=surveyjs_editor&id=${id}$`));
     await page.setViewportSize({ width: 1400, height: 900 });
   });
+
+  test("switches tabs on click without a focus ring or a moving tab, and keeps the ring for the keyboard", async ({ page }) => {
+    name = uniqueName("E2E tab click");
+    await createSurvey(page, name);
+    const tabs = page.locator(".wp-sjs-editor__tabs");
+    const tabState = (tab) => page.evaluate((tab) => {
+      const item = document.querySelector(`.wp-sjs-editor__tabs .nav-tab[data-tab="${tab}"]`);
+      const style = getComputedStyle(item);
+      return {
+        bottom: item.getBoundingClientRect().bottom,
+        border: style.borderBottomWidth,
+        ring: style.boxShadow,
+        columns: document.querySelector(".wp-sjs-editor__columns").getBoundingClientRect().top
+      };
+    }, tab);
+    const settled = await tabState("survey");
+
+    for (const tab of ["email", "theme", "advanced"]) {
+      await tabs.locator(`[data-tab="${tab}"]`).click();
+      expect(await tabState(tab), tab).toEqual(settled);
+    }
+
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(tabs.locator('[data-tab="advanced"]')).toBeFocused();
+    expect((await tabState("advanced")).ring).not.toBe("none");
+  });
 });
 
 test.describe("admin menu", () => {

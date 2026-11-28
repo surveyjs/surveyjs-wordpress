@@ -129,6 +129,14 @@
     margin-bottom: 12px;
 }
 
+.wp-sjs-editor__tabs .nav-tab {
+    transition-property: background, color;
+}
+
+.wp-sjs-editor__tabs .nav-tab:focus:not(:focus-visible) {
+    box-shadow: none;
+}
+
 /* Editor actions on the title row, right-aligned: the add-on's Full screen, Open full preview, Embed,
    Save as Template and Save. The spacing comes from the gap, not from margins on each button. */
 .wp-sjs-editor__actions {
