@@ -5,8 +5,9 @@ const { test, expect } = require("@playwright/test");
 
 const WP_CONTAINER = process.env.WP_CONTAINER;
 
+// As www-data: a root-owned upload folder created here would make later uploads on a fresh site fail.
 function fixture(...args) {
-  const output = execFileSync("docker", ["exec", "-i", WP_CONTAINER, "php", "--", ...args.map(String)], {
+  const output = execFileSync("docker", ["exec", "-i", "-u", "www-data", WP_CONTAINER, "php", "--", ...args.map(String)], {
     input: fs.readFileSync(path.join(__dirname, "fixtures/site-health.php")),
     stdio: ["pipe", "pipe", "ignore"]
   }).toString();

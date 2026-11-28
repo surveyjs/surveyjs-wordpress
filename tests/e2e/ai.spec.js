@@ -11,6 +11,8 @@ const MCP_ROUTE = "/?rest_route=/mcp/surveyjs";
 const DEFAULT_ROUTE = "/?rest_route=/mcp/mcp-adapter-default-server";
 const MU_PLUGINS = "/var/www/html/wp-content/mu-plugins";
 const SITE_LOCAL_ENV = `${MU_PLUGINS}/sjs-local-env.php`;
+const WP_CONFIG = "/var/www/html/wp-config.php";
+const CONFIG_ENV = "define( 'WP_ENVIRONMENT_TYPE'";
 const PROTOCOL_VERSION = "2025-06-18";
 const BUNDLING_PLUGINS = ["elementor/elementor.php"];
 const FORBIDDEN_TOOL = /entr|respons|submission|result|delete|remove|trash/i;
@@ -94,6 +96,7 @@ test.describe("AI connection (MCP)", () => {
   let keptOptions = {};
   let assistantUuid = "";
   let siteLocalEnv = false;
+  let configEnv = false;
   let api = null;
   let mcp = null;
   let header = "";
@@ -109,6 +112,8 @@ test.describe("AI connection (MCP)", () => {
     if (bundling.length) fixture("deactivate", ...bundling);
     fixture("write", "0");
     siteLocalEnv = docker(["exec", WP_CONTAINER, "sh", "-c", `if [ -f ${SITE_LOCAL_ENV} ]; then mv ${SITE_LOCAL_ENV} ${SITE_LOCAL_ENV}.off; echo yes; fi`]).trim() === "yes";
+    // wp-env defines the environment type in wp-config.php, where the ai-local-env mu-plugin cannot change it.
+    configEnv = docker(["exec", WP_CONTAINER, "sh", "-c", `if grep -q "^${CONFIG_ENV}" ${WP_CONFIG}; then sed -i "s|^${CONFIG_ENV}|// sjs-e2e &|" ${WP_CONFIG}; echo yes; fi`]).trim() === "yes";
     api = await apiRequest.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
   });
 
@@ -123,6 +128,7 @@ test.describe("AI connection (MCP)", () => {
     fixture("enable", keptOptions.enabled === "1" ? "1" : "0");
     fixture("write", keptOptions.write === "1" ? "1" : "0");
     if (siteLocalEnv) docker(["exec", WP_CONTAINER, "mv", `${SITE_LOCAL_ENV}.off`, SITE_LOCAL_ENV]);
+    if (configEnv) docker(["exec", WP_CONTAINER, "sed", "-i", "s|^// sjs-e2e ||", WP_CONFIG]);
     await api.dispose();
   });
 
