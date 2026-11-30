@@ -349,7 +349,6 @@ class SurveyJS_Editor {
                 <div class="wp-sjs-editor__pane" id="wp-sjs-json-pane"<?php echo in_array( $initial_tab, self::JSON_TABS, true ) ? '' : ' hidden'; ?>>
                     <div class="wp-sjs-editor__pane-header">
                         <button type="button" class="button-link wp-sjs-editor__ui-builder" id="wp-sjs-ui-builder"><?php esc_html_e( 'Open in UI Builder', 'surveyjs' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></button>
-                        <button type="button" class="button-link" id="wp-sjs-ui-builder-copy"><?php esc_html_e( 'Copy JSON', 'surveyjs' ); ?></button>
                         <?php SurveyJS_Upsell::render_editor_link(); ?>
                         <div class="wp-sjs-editor__ui-builder-status" id="wp-sjs-ui-builder-status" aria-live="polite"></div>
                     </div>

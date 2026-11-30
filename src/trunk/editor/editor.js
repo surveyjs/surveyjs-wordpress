@@ -29,7 +29,6 @@
     const uiBuilderButton = document.getElementById("wp-sjs-ui-builder");
     const uiBuilderOrigin = new URL(config.uiBuilderUrl).origin;
     const uiBuilderStatus = document.getElementById("wp-sjs-ui-builder-status");
-    const uiBuilderCopyButton = document.getElementById("wp-sjs-ui-builder-copy");
     const noticeElement = document.getElementById("wp-sjs-editor-notice");
     const emptyHint = document.getElementById("wp-sjs-empty-hint");
     const emptyHintUiBuilderButton = document.getElementById("wp-sjs-empty-ui-builder");
@@ -1248,12 +1247,12 @@
         uiBuilderConnected = false;
         uiBuilderWindow = window.open(config.uiBuilderUrl, "surveyjs-ui-builder-" + config.id);
         if (!uiBuilderWindow) {
-            failUiBuilder("error", __("The browser blocked the UI Builder window. Allow pop-ups for this site and try again, or use Copy JSON to move the JSON by hand.", "surveyjs"));
+            failUiBuilder("error", __("The browser blocked the UI Builder window. Allow pop-ups for this site and try again, or copy the JSON from the editor below to move it by hand.", "surveyjs"));
             return;
         }
         setUiBuilderStatus("info", __("Opening the UI Builder in a new tab…", "surveyjs"));
         uiBuilderConnectTimer = setTimeout(() => {
-            failUiBuilder("warning", __("The UI Builder has not connected to this page yet. If it does not load or shows an error, use Copy JSON to move the JSON by hand.", "surveyjs"));
+            failUiBuilder("warning", __("The UI Builder has not connected to this page yet. If it does not load or shows an error, copy the JSON from the editor below to move it by hand.", "surveyjs"));
         }, UI_BUILDER_CONNECT_TIMEOUT_MS);
         uiBuilderPollTimer = setInterval(() => {
             if (!uiBuilderWindow.closed) return;
@@ -1261,7 +1260,7 @@
                 stopUiBuilderWatch();
                 setUiBuilderStatus();
             } else {
-                failUiBuilder("error", __("The connection to the UI Builder was lost: its window was closed or a security setting of this site blocked the link. Try again or use Copy JSON to move the JSON by hand. If this happens every time, check the Cross-Origin-Opener-Policy header of this site: same-origin blocks the link, same-origin-allow-popups keeps it.", "surveyjs"));
+                failUiBuilder("error", __("The connection to the UI Builder was lost: its window was closed or a security setting of this site blocked the link. Try again or copy the JSON from the editor below to move it by hand. If this happens every time, check the Cross-Origin-Opener-Policy header of this site: same-origin blocks the link, same-origin-allow-popups keeps it.", "surveyjs"));
             }
         }, UI_BUILDER_POLL_MS);
     }
@@ -1317,17 +1316,6 @@
         if (event.origin !== uiBuilderOrigin || !isJsonObject(message) || message.source !== "surveyjs-ui-builder") return;
         if (message.type === "ready") onUiBuilderReady(event);
         else if (message.type === "save") onUiBuilderSave(event);
-    }
-
-    // Copy JSON: the manual way to the UI Builder when it cannot connect to this page. Copies the JSON of the open tab
-    // (the form or the theme); pasting the edited JSON back over the editor puts it on its tab (see onEditorPaste).
-    function copySurveyJson() {
-        copyText(sources[activeTab in sources ? activeTab : "survey"])
-            .then(() => {
-                showCopied(uiBuilderCopyButton, __("Copied!", "surveyjs"));
-                setUiBuilderStatus("info", __("JSON copied. Paste it into the JSON Editor tab of the UI Builder. When you finish, copy the JSON there and paste it over the JSON below.", "surveyjs"));
-            })
-            .catch((error) => setUiBuilderStatus("error", sprintf(__("The JSON was not copied: %s", "surveyjs"), error.message)));
     }
 
     function isThemeJson(json) {
@@ -1403,7 +1391,6 @@
     saveButton.addEventListener("click", save);
     uiBuilderButton.addEventListener("click", openUiBuilder);
     if (emptyHintUiBuilderButton) emptyHintUiBuilderButton.addEventListener("click", openUiBuilder);
-    uiBuilderCopyButton.addEventListener("click", copySurveyJson);
     pickers.forEach((picker) => picker.addCheckbox.addEventListener("change", () => togglePickerQuestion(picker)));
     testEmailButton.addEventListener("click", sendTestEmail);
     let themePresets = null;

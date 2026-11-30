@@ -26,7 +26,6 @@ const mockUiBuilder = (onLoad) => `<!doctype html>
 const modelValue = (page, index) => page.evaluate(i => window.monaco.editor.getModels()[i].getValue(), index);
 const uiBuilderUrl = page => page.evaluate(() => JSON.parse(document.getElementById("wp-sjs-editor-config").textContent).uiBuilderUrl);
 const status = page => page.locator("#wp-sjs-ui-builder-status");
-const copyJson = page => page.getByRole("button", { name: "Copy JSON" });
 
 async function routeUiBuilder(page, context, body, status = 200) {
   await context.route(`${await uiBuilderUrl(page)}**`, route => route.fulfill({ status, contentType: "text/html", body }));
@@ -106,7 +105,7 @@ test.describe("UI Builder", () => {
     expect(await modelValue(page, 0)).not.toContain("Other form");
   });
 
-  test("points to Copy JSON when the browser blocks the popup", async ({ page }) => {
+  test("points to copying the JSON by hand when the browser blocks the popup", async ({ page }) => {
     name = uniqueName("E2E builder blocked");
     await createSurvey(page, name);
     await page.evaluate(() => { window.open = () => null; });
@@ -114,8 +113,7 @@ test.describe("UI Builder", () => {
     await page.getByRole("button", { name: "Open in UI Builder" }).click();
 
     await expect(status(page)).toContainText("The browser blocked the UI Builder window.");
-    await expect(status(page)).toContainText("use Copy JSON");
-    await expect(copyJson(page)).toBeVisible();
+    await expect(status(page)).toContainText("copy the JSON from the editor below");
   });
 
   test("detects the lost connection when Cross-Origin-Opener-Policy cuts the popup off", async ({ page, context }) => {
@@ -132,7 +130,7 @@ test.describe("UI Builder", () => {
     await openUiBuilder(page);
 
     await expect(status(page)).toContainText("The connection to the UI Builder was lost");
-    await expect(status(page)).toContainText("use Copy JSON");
+    await expect(status(page)).toContainText("copy the JSON from the editor below");
     expect(await modelValue(page, 0)).not.toContain("Edited in UI Builder");
   });
 
@@ -145,17 +143,13 @@ test.describe("UI Builder", () => {
 
     await expect(status(page)).toContainText("Opening the UI Builder");
     await expect(status(page)).toContainText("has not connected to this page yet", { timeout: 25000 });
-    await expect(status(page)).toContainText("use Copy JSON");
+    await expect(status(page)).toContainText("copy the JSON from the editor below");
   });
 
-  test("copies the form JSON, and a form or theme JSON pasted over the editor goes to its tab", async ({ page, context }) => {
+  test("a form or theme JSON pasted over the editor goes to its tab", async ({ page, context }) => {
     name = uniqueName("E2E builder manual");
     await createSurvey(page, name);
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-
-    await copyJson(page).click();
-    await expect(status(page)).toContainText("JSON copied.");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("e2e_question");
 
     const pasteOverEditor = async (json) => {
       await page.evaluate((text) => navigator.clipboard.writeText(text), JSON.stringify(json));

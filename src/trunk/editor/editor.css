@@ -523,8 +523,8 @@ html:has(.wp-sjs-embed[open]) {
     font-size: 12px;
 }
 
-/* One row: Open in free UI Builder, Copy JSON 8px after it, the add-on link pushed to the right end (it wraps
-   under them on a narrow pane). Status messages take the full width under the row. */
+/* One row: Open in free UI Builder, the add-on link pushed to the right end (it wraps under it on a narrow pane).
+   Status messages take the full width under the row. */
 .wp-sjs-editor__pane-header .wp-sjs-editor__addon-link {
     margin-left: auto;
 }
