@@ -5,9 +5,13 @@ const { test, expect } = require("@playwright/test");
 
 const WP_CONTAINER = process.env.WP_CONTAINER;
 
-// As www-data: a root-owned upload folder created here would make later uploads on a fresh site fail.
+let apacheUser;
+
+// As Apache's user (www-data, or the host user in wp-env): a folder created here as root would make later uploads fail.
 function fixture(...args) {
-  const output = execFileSync("docker", ["exec", "-i", "-u", "www-data", WP_CONTAINER, "php", "--", ...args.map(String)], {
+  apacheUser ??= execFileSync("docker", ["exec", WP_CONTAINER, "sh", "-c", '. "$APACHE_ENVVARS" && echo "$APACHE_RUN_USER:$APACHE_RUN_GROUP"'])
+    .toString().trim().replace(/#/g, "");
+  const output = execFileSync("docker", ["exec", "-i", "-u", apacheUser, WP_CONTAINER, "php", "--", ...args.map(String)], {
     input: fs.readFileSync(path.join(__dirname, "fixtures/site-health.php")),
     stdio: ["pipe", "pipe", "ignore"]
   }).toString();
