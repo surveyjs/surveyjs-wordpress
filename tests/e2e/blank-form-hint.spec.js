@@ -6,7 +6,6 @@ const { uniqueName, setEditorJson, renameSurvey, SURVEY_JSON } = require("./help
 
 const WP_CONTAINER = process.env.WP_CONTAINER;
 const TEMPLATES_URL = "/wp-admin/admin.php?page=surveyjs-templates";
-const GUIDE_URL = "https://surveyjs.io/form-library/documentation/design-survey/create-a-simple-survey";
 
 function fixture(...args) {
   const output = execFileSync("docker", ["exec", "-i", WP_CONTAINER, "php", "--", ...args.map(String)], {
@@ -27,7 +26,7 @@ test.describe("hint in the editor of an empty form", () => {
     if (WP_CONTAINER && formId) fixture("delete", formId);
   });
 
-  test("guides to the JSON docs and the UI Builder until the form has an element", async ({ page }) => {
+  test("offers the UI Builder and the add-on until the form has an element", async ({ page }) => {
     await page.goto(TEMPLATES_URL);
     await page.getByRole("button", { name: "Create blank form" }).click();
     await expect(page).toHaveURL(/page=surveyjs_editor/);
@@ -39,10 +38,12 @@ test.describe("hint in the editor of an empty form", () => {
     const preview = page.locator("#wp-sjs-preview");
     await expect(hint).toBeVisible();
     await expect(hint.getByRole("heading")).toHaveText("This form is empty");
-    await expect(hint).toContainText("If you're new to SurveyJS JSON, read the Getting Started guide, or build the form visually in the free UI Builder.");
-    const guide = hint.getByRole("link", { name: /Getting Started guide/ });
-    await expect(guide).toHaveAttribute("href", GUIDE_URL);
-    await expect(guide).toHaveAttribute("target", "_blank");
+    await expect(hint).toContainText("Build your form on the SurveyJS website, or install the free add-on to build forms, export PDFs, and analyze responses directly in WordPress.");
+    await expect(hint.getByRole("button", { name: "Build on SurveyJS website" })).toBeVisible();
+    const addon = hint.getByRole("link", { name: /Get the free add-on/ });
+    await expect(addon).toHaveAttribute("href", /\/wordpress-addon\?.*utm_medium=editor/);
+    await expect(addon).toHaveAttribute("target", "_blank");
+    await expect(hint.getByRole("link", { name: /Getting Started guide/ })).toHaveCount(0);
     await expect(preview).toBeHidden();
 
     const uiBuilderUrl = await page.evaluate(() => {
@@ -50,7 +51,7 @@ test.describe("hint in the editor of an empty form", () => {
       window.open = (url) => window.e2eOpened.push(url);
       return window.surveyjsEditor.config.uiBuilderUrl;
     });
-    await hint.getByRole("button", { name: "Open in free UI Builder" }).click();
+    await hint.getByRole("button", { name: "Build on SurveyJS website" }).click();
     expect(await page.evaluate(() => window.e2eOpened)).toEqual([uiBuilderUrl]);
 
     await page.screenshot({ path: test.info().outputPath("empty-form-base.png") });

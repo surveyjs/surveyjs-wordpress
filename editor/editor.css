@@ -349,8 +349,8 @@ html:has(.wp-sjs-embed[open]) {
 .wp-sjs-editor__pane-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
+    align-items: stretch;
+    gap: 8px;
     padding: 8px 12px;
     border-bottom: 1px solid #c3c4c7;
     background: #f6f7f7;
@@ -523,10 +523,35 @@ html:has(.wp-sjs-embed[open]) {
     font-size: 12px;
 }
 
-/* One row: Open in free UI Builder, the add-on link pushed to the right end (it wraps under it on a narrow pane).
-   Status messages take the full width under the row. */
-.wp-sjs-editor__pane-header .wp-sjs-editor__addon-link {
-    margin-left: auto;
+.wp-core-ui .button.wp-sjs-editor__builder-button {
+    display: inline-flex;
+    flex: 0 1 260px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    padding: 8px 16px;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+}
+
+.wp-sjs-editor__builder-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wp-sjs-editor__builder-note {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+@media screen and (max-width: 782px) {
+    .wp-core-ui .button.wp-sjs-editor__builder-button {
+        flex-basis: 100%;
+    }
 }
 
 .wp-sjs-editor__ui-builder-status {
@@ -1087,6 +1112,23 @@ body.wp-sjs-editor-full-preview-open {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
+}
+
+.wp-sjs-editor__empty .wp-sjs-editor__empty-actions {
+    align-self: stretch;
+    max-width: none;
+}
+
+.wp-core-ui .wp-sjs-editor__empty-actions .button {
+    flex: 0 1 220px;
+    min-width: 0;
+    white-space: normal;
+}
+
+@media screen and (max-width: 782px) {
+    .wp-core-ui .wp-sjs-editor__empty-actions .button {
+        flex-basis: 100%;
+    }
 }
 
 .wp-sjs-editor .button.wp-sjs-editor__highlight {

@@ -9,10 +9,8 @@ class SurveyJS_Editor {
 
     const JSON_TABS = array( 'survey', 'theme' );
 
-    const JSON_GUIDE_URL = 'https://surveyjs.io/form-library/documentation/design-survey/create-a-simple-survey';
-
     public static function ui_builder_url() {
-        return surveyjs_site_url( '/wordpress-ui-builder' );
+        return surveyjs_site_url( '/wordpress/form-builder' );
     }
 
     private static function render_empty_hint() {
@@ -22,10 +20,12 @@ class SurveyJS_Editor {
         ?>
         <div class="wp-sjs-editor__empty" id="wp-sjs-empty-hint" hidden>
             <h2 class="wp-sjs-editor__empty-title"><?php esc_html_e( 'This form is empty', 'surveyjs' ); ?></h2>
-            <p><?php esc_html_e( 'Add questions in the JSON editor. If you\'re new to SurveyJS JSON, read the Getting Started guide, or build the form visually in the free UI Builder.', 'surveyjs' ); ?></p>
+            <p><?php esc_html_e( 'Build your form on the SurveyJS website, or install the free add-on to build forms, export PDFs, and analyze responses directly in WordPress.', 'surveyjs' ); ?></p>
             <p class="wp-sjs-editor__empty-actions">
-                <a class="button wp-sjs-button-icon" href="<?php echo esc_url( self::JSON_GUIDE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Getting Started guide', 'surveyjs' ); ?><span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span><span class="dashicons dashicons-external" aria-hidden="true"></span></a>
-                <button type="button" class="button wp-sjs-button-icon" id="wp-sjs-empty-ui-builder"><?php esc_html_e( 'Open in free UI Builder', 'surveyjs' ); ?><span class="dashicons dashicons-external" aria-hidden="true"></span></button>
+                <button type="button" class="button" id="wp-sjs-empty-ui-builder"><?php esc_html_e( 'Build on SurveyJS website', 'surveyjs' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></button>
+                <?php if ( SurveyJS_Upsell::enabled() ) : ?>
+                    <a class="button wp-sjs-editor__addon-link" href="<?php echo esc_url( SurveyJS_Upsell::url( 'editor' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get the free add-on', 'surveyjs' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></a>
+                <?php endif; ?>
             </p>
         </div>
         <?php
@@ -348,8 +348,8 @@ class SurveyJS_Editor {
             <div class="wp-sjs-editor__columns">
                 <div class="wp-sjs-editor__pane" id="wp-sjs-json-pane"<?php echo in_array( $initial_tab, self::JSON_TABS, true ) ? '' : ' hidden'; ?>>
                     <div class="wp-sjs-editor__pane-header">
-                        <button type="button" class="button-link wp-sjs-editor__ui-builder" id="wp-sjs-ui-builder"><?php esc_html_e( 'Open in UI Builder', 'surveyjs' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></button>
                         <?php SurveyJS_Upsell::render_editor_link(); ?>
+                        <button type="button" class="button wp-sjs-editor__builder-button" id="wp-sjs-ui-builder"><span class="wp-sjs-editor__builder-title"><?php esc_html_e( 'Build on SurveyJS website', 'surveyjs' ); ?></span> <span class="wp-sjs-editor__builder-note"><?php esc_html_e( 'Use the form builder on surveyjs.io', 'surveyjs' ); ?></span><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></button>
                         <div class="wp-sjs-editor__ui-builder-status" id="wp-sjs-ui-builder-status" aria-live="polite"></div>
                     </div>
                     <div class="wp-sjs-editor__theme-mode" id="wp-sjs-theme-mode" hidden>

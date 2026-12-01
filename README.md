@@ -349,7 +349,7 @@ All of them are optional; form answers are never sent to them, except to Akismet
 
 ### UI Builder messages
 
-The editor opens `surveyjs_site_url( '/wordpress-ui-builder' )` with `window.open` and talks to it with `postMessage`. The editor accepts messages only from the origin of that URL; the UI Builder should send its replies to the `event.origin` of `load`.
+The editor opens `surveyjs_site_url( '/wordpress/form-builder' )` with `window.open` and talks to it with `postMessage`. The editor accepts messages only from the origin of that URL; the UI Builder should send its replies to the `event.origin` of `load`.
 
 | From | `type` | Fields | Notes |
 |---|---|---|---|

@@ -33,7 +33,7 @@ async function routeUiBuilder(page, context, body, status = 200) {
 
 async function openUiBuilder(page) {
   const popupEvent = page.waitForEvent("popup");
-  await page.getByRole("button", { name: "Open in UI Builder" }).click();
+  await page.getByRole("button", { name: "Build on SurveyJS website" }).click();
   return popupEvent;
 }
 
@@ -110,7 +110,7 @@ test.describe("UI Builder", () => {
     await createSurvey(page, name);
     await page.evaluate(() => { window.open = () => null; });
 
-    await page.getByRole("button", { name: "Open in UI Builder" }).click();
+    await page.getByRole("button", { name: "Build on SurveyJS website" }).click();
 
     await expect(status(page)).toContainText("The browser blocked the UI Builder window.");
     await expect(status(page)).toContainText("copy the JSON from the editor below");

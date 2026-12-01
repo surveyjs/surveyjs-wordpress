@@ -50,7 +50,7 @@ class SurveyJS_Upsell {
             return;
         }
         ?>
-        <a href="<?php echo esc_url( self::url( 'editor' ) ); ?>" class="button wp-sjs-editor__addon-link" target="_blank" rel="noopener"><?php esc_html_e( 'Get the free Add-on', 'surveyjs' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></a>
+        <a href="<?php echo esc_url( self::url( 'editor' ) ); ?>" class="button wp-sjs-editor__builder-button wp-sjs-editor__addon-link" target="_blank" rel="noopener"><span class="wp-sjs-editor__builder-title"><?php esc_html_e( 'Get the free add-on', 'surveyjs' ); ?></span> <span class="wp-sjs-editor__builder-note"><?php esc_html_e( 'Add the form builder to WordPress', 'surveyjs' ); ?></span><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></a>
         <?php
     }
 

@@ -12,7 +12,7 @@ Use this guide to answer "how do I…" questions about the plugin. Tell the user
 
 ## Building a form
 
-- Without SurveyJS Forms Add-on the form is edited as SurveyJS JSON on the Config tab (Monaco editor with error checking and a live preview), or in the free online UI Builder (link "Open in UI Builder" above the JSON): it opens the form in a new tab and sends the result back to the editor.
+- Without SurveyJS Forms Add-on the form is edited as SurveyJS JSON on the Config tab (Monaco editor with error checking and a live preview), or in the free online UI Builder (button "Build on SurveyJS website" above the JSON): it opens the form in a new tab and sends the result back to the editor.
 - With SurveyJS Forms Add-on (free add-on from surveyjs.io) the Config tab becomes the visual Survey Creator (drag and drop).
 - "GDPR agreement" checkbox (above the JSON editor) adds a required consent checkbox with a link to the Privacy Policy page.
 - "Save as Template" in the editor header saves the form as a template for new forms.
