@@ -32,8 +32,12 @@ test.describe("Gutenberg block", () => {
 
     const block = canvas.locator("[data-type='sjs/gutenberg-block']");
     await expect(block.getByText("Choose form to insert")).toBeVisible();
-    await block.getByRole("combobox").fill(name);
-    await block.getByRole("option", { name, exact: true }).click();
+    await block.getByRole("button", { name: "Choose a form" }).click();
+    const picker = page.locator(".components-dropdown__content");
+    await picker.getByRole("combobox").fill(name);
+    await picker.getByRole("option", { name, exact: true }).click();
+    await expect(picker).toBeHidden();
+    await expect(block.getByRole("button", { name })).toBeVisible();
 
     await page.getByRole("button", { name: "Publish", exact: true }).click();
     await page.locator(".editor-post-publish-panel").getByRole("button", { name: "Publish", exact: true }).click();

@@ -395,7 +395,7 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
         return { name: first.name, isValid: first.isValid };
       });
       expect(block).toEqual({ name: "sjs/gutenberg-block", isValid: true });
-      await expect(page.frameLocator("iframe[name='editor-canvas']").locator(".wp-block-sjs-gutenberg-block input")).toHaveValue(CONTACT_NAME);
+      await expect(page.frameLocator("iframe[name='editor-canvas']").locator(".wp-block-sjs-gutenberg-block").getByRole("button", { name: CONTACT_NAME })).toBeVisible();
     });
 
     await test.step("log no PHP notices from the plugin", async () => {
