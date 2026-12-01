@@ -1357,18 +1357,19 @@
     function loadMonaco() {
         return new Promise((resolve) => {
             const base = config.monacoUrl;
+            const args = config.monacoUrlArgs;
             // Monaco's worker must be same-origin; a blob proxy keeps it working when plugin assets are served from a CDN.
             window.MonacoEnvironment = {
                 getWorkerUrl: () => URL.createObjectURL(new Blob(
-                    ["self.MonacoEnvironment = { baseUrl: " + JSON.stringify(base) + " }; importScripts(" + JSON.stringify(base + "vs/base/worker/workerMain.js") + ");"],
+                    ["self.MonacoEnvironment = { baseUrl: " + JSON.stringify(base) + " }; importScripts(" + JSON.stringify(base + "vs/base/worker/workerMain.js?" + args) + ");"],
                     { type: "text/javascript" }
                 ))
             };
             // The AMD loader defines a global `define`, which makes UMD scripts loaded after it skip their globals, so it is added last.
             const script = document.createElement("script");
-            script.src = base + "vs/loader.js";
+            script.src = base + "vs/loader.js?" + args;
             script.onload = () => {
-                window.require.config({ paths: { vs: base + "vs" } });
+                window.require.config({ paths: { vs: base + "vs" }, urlArgs: args });
                 window.require(["vs/editor/editor.main"], () => resolve(window.monaco));
             };
             document.body.append(script);

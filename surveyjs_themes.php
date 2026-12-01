@@ -6,7 +6,7 @@ class SurveyJS_Themes {
     const DEFAULT_PRESET = 'default-light-panelless';
 
     public static function url() {
-        return plugins_url( 'themes/surveyjs-themes.json', __FILE__ );
+        return add_query_arg( 'ver', (string) filemtime( __DIR__ . '/themes/surveyjs-themes.json' ), plugins_url( 'themes/surveyjs-themes.json', __FILE__ ) );
     }
 
     public static function presets() {

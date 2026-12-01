@@ -149,7 +149,7 @@ JS;
         }
 
         wp_enqueue_script(self::CORE_SCRIPT);
-        wp_enqueue_script('wps-adm--survey.i18n.min.js', plugins_url('libs/library/survey.i18n.min.js', __FILE__), array(self::CORE_SCRIPT));
+        wp_enqueue_script('wps-adm--survey.i18n.min.js', plugins_url('libs/library/survey.i18n.min.js', __FILE__), array(self::CORE_SCRIPT), self::library_asset_version());
         wp_enqueue_script(self::UI_SCRIPT);
         wp_enqueue_style(self::CORE_STYLE);
 
@@ -160,7 +160,7 @@ JS;
 
         if ( 'surveyjs_editor' === $page ) {
             wp_enqueue_media();
-            wp_enqueue_script('wps-adm--survey.linter.min.js', plugins_url('libs/library/survey.linter.min.js', __FILE__), array(self::CORE_SCRIPT));
+            wp_enqueue_script('wps-adm--survey.linter.min.js', plugins_url('libs/library/survey.linter.min.js', __FILE__), array(self::CORE_SCRIPT), self::library_asset_version());
             wp_enqueue_script(self::EDITOR_SCRIPT, plugins_url('editor/editor.js', __FILE__), array(self::UI_SCRIPT, 'wps-adm--survey.linter.min.js', 'wp-i18n', 'heartbeat'), self::asset_version('editor/editor.js'), true);
             wp_set_script_translations(self::EDITOR_SCRIPT, 'surveyjs');
             wp_enqueue_script('wps-adm--items.js', plugins_url('editor/items.js', __FILE__), array(self::EDITOR_SCRIPT, 'wp-i18n'), self::asset_version('editor/items.js'), true);
@@ -183,6 +183,11 @@ JS;
             self::$library_version = preg_match( '/ v(\d+\.\d+\.\d+\S*)/', $header, $match ) ? $match[1] : '';
         }
         return self::$library_version;
+    }
+
+    public static function library_asset_version() {
+        $version = self::library_version();
+        return '' === $version ? SURVEYJS_VERSION : $version;
     }
 
     public static function survey_locale( $wp_locale = null ) {
@@ -333,7 +338,7 @@ JS;
         wp_enqueue_style('wps-front--wordpress.css');
         wp_enqueue_style('buttons');
         wp_add_inline_style('wps-front--wordpress.css', '.wp-sjs-preview-page__main{padding-block:24px}.wp-sjs-preview__run-again{--wp-admin-theme-color:initial;--wp-admin-theme-color--rgb:initial;--wp-admin-theme-color-darker-20:initial;display:flex;justify-content:center;margin:16px 0}');
-        wp_register_script('wps-front--survey.i18n.min.js', plugins_url('libs/library/survey.i18n.min.js', __FILE__), array('wps-front--survey.core.min.js'));
+        wp_register_script('wps-front--survey.i18n.min.js', plugins_url('libs/library/survey.i18n.min.js', __FILE__), array(self::CORE_SCRIPT), self::library_asset_version());
         wp_enqueue_script('wps-front--preview.js', plugins_url('editor/preview.js', __FILE__), array('wps-front--survey-js-ui.min.js', 'wps-front--survey.i18n.min.js', 'wps-front--wordpress.js', self::MARKDOWN_SCRIPT, self::MARKDOWN_HANDLER_SCRIPT), self::asset_version('editor/preview.js'), true);
         $preview = array(
             'editorUrl' => admin_url(),
@@ -349,12 +354,12 @@ JS;
 
     public function register_frontend_assets() {
         wp_register_style('wps-survey-override-css', plugins_url('/survey.css', __FILE__), array(self::ISOLATED_CORE_STYLE), self::asset_version('survey.css'));
-        wp_register_style(self::CORE_STYLE, plugins_url('libs/library/survey-core.min.css', __FILE__));
+        wp_register_style(self::CORE_STYLE, plugins_url('libs/library/survey-core.min.css', __FILE__), array(), self::library_asset_version());
         wp_register_style(self::ISOLATED_CORE_STYLE, plugins_url('isolated/survey-core.min.css', __FILE__), array(), self::asset_version('isolated/survey-core.min.css'));
-        wp_register_script(self::CORE_SCRIPT, plugins_url('libs/library/survey.core.min.js', __FILE__), array());
+        wp_register_script(self::CORE_SCRIPT, plugins_url('libs/library/survey.core.min.js', __FILE__), array(), self::library_asset_version());
         wp_add_inline_script(self::CORE_SCRIPT, self::FILE_STORAGE_SCRIPT);
-        wp_register_script(self::UI_SCRIPT, plugins_url('libs/library/survey-js-ui.min.js', __FILE__), array(self::CORE_SCRIPT));
-        wp_register_script(self::MARKDOWN_SCRIPT, plugins_url('libs/markdown-it/markdown-it.min.js', __FILE__), array());
+        wp_register_script(self::UI_SCRIPT, plugins_url('libs/library/survey-js-ui.min.js', __FILE__), array(self::CORE_SCRIPT), self::library_asset_version());
+        wp_register_script(self::MARKDOWN_SCRIPT, plugins_url('libs/markdown-it/markdown-it.min.js', __FILE__), array(), SURVEYJS_VERSION);
         wp_register_script(self::MARKDOWN_HANDLER_SCRIPT, plugins_url('markdown.js', __FILE__), array(), self::asset_version('markdown.js'));
         wp_register_script('wps-front--survey.js', plugins_url('/survey.js', __FILE__), array(self::UI_SCRIPT, self::MARKDOWN_HANDLER_SCRIPT), self::asset_version('survey.js'));
         wp_register_style('wps-front--wordpress.css', plugins_url('isolated/wordpress.css', __FILE__), array(self::ISOLATED_CORE_STYLE), self::asset_version('isolated/wordpress.css'));
@@ -439,7 +444,7 @@ JS;
                 continue;
             }
             $handle = 'wps-front--survey-i18n-' . $locale;
-            wp_register_script($handle, plugins_url($file, __FILE__), array('wps-front--survey.core.min.js'));
+            wp_register_script($handle, plugins_url($file, __FILE__), array(self::CORE_SCRIPT), self::library_asset_version());
             if ( $surveyScript && ! in_array($handle, $surveyScript->deps, true) ) {
                 $surveyScript->deps[] = $handle;
             }
