@@ -4,9 +4,10 @@
 //   WP_CONTAINER           WordPress container (php, sh and tar inside); WP_BASE_URL / WP_USERNAME / WP_PASSWORD as usual
 //   UPGRADE_LEGACY_REF     git ref of the pre-3 plugin, archived from src/trunk (default: master)
 //   UPGRADE_LEGACY_DIR     host folder with the pre-3 plugin instead, e.g. the unzipped wordpress.org package
-//   UPGRADE_BASE_DIR       host folder with the plugin to upgrade to (default: this repo's src/trunk)
+//   UPGRADE_BASE_DIR       host folder with the plugin to upgrade to (default: this repo's working tree without export-ignore files)
 //   UPGRADE_PLUGIN_DIR     plugin folder in the container (default: /var/www/html/wp-content/plugins/surveyjs)
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { test, expect } = require("@playwright/test");
@@ -18,7 +19,7 @@ const UPLOADS_DIR = path.posix.join(PLUGIN_DIR, "../../uploads/surveyjs");
 const STAGE_DIR = "/tmp/sjs-upgrade-plugin";
 const LEGACY_REF = process.env.UPGRADE_LEGACY_REF || "master";
 const LEGACY_DIR = process.env.UPGRADE_LEGACY_DIR;
-const BASE_DIR = process.env.UPGRADE_BASE_DIR || path.join(REPO, "src/trunk");
+const BASE_DIR = process.env.UPGRADE_BASE_DIR;
 // PHP's opcache rechecks file timestamps every 2 s by default; WordPress's own updater invalidates them, a file copy does not.
 const OPCACHE_REVALIDATE_MS = 2500;
 
@@ -92,6 +93,25 @@ async function installPlugin(source) {
   }
   docker(["exec", WP_CONTAINER, "sh", "-c", `mv ${STAGE_DIR} ${PLUGIN_DIR} && chown -R 33:33 ${PLUGIN_DIR}`]);
   await new Promise(resolve => setTimeout(resolve, OPCACHE_REVALIDATE_MS));
+}
+
+function worktreeTree() {
+  const index = path.join(os.tmpdir(), `sjs-upgrade-${process.pid}.index`);
+  const git = (args) => execFileSync("git", args, { cwd: REPO, env: { ...process.env, GIT_INDEX_FILE: index }, stdio: ["ignore", "pipe", "pipe"] }).toString().trim();
+  try {
+    git(["read-tree", "HEAD"]);
+    git(["add", "--all", "--", "."]);
+    return git(["write-tree"]);
+  } finally {
+    fs.rmSync(index, { force: true });
+  }
+}
+
+function currentPlugin() {
+  if (BASE_DIR) {
+    return { dir: BASE_DIR };
+  }
+  return { tar: execFileSync("git", ["-c", "core.autocrlf=false", "archive", "--format=tar", worktreeTree()], { cwd: REPO, maxBuffer: 256 * 1024 * 1024 }) };
 }
 
 function legacyPlugin() {
@@ -285,7 +305,7 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
 
     await test.step("replace the plugin files with the current version, as an update does", async () => {
       site.logOffset = fixture("log").size;
-      await installPlugin({ dir: BASE_DIR });
+      await installPlugin(currentPlugin());
       await page.goto(FORMS_URL);
       await expect(page.locator("#the-list tr")).toHaveCount(3);
     });
@@ -410,7 +430,7 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
 
     await test.step("update to the current plugin again", async () => {
       site.logOffset = fixture("log").size;
-      await installPlugin({ dir: BASE_DIR });
+      await installPlugin(currentPlugin());
       await page.goto(FORMS_URL);
     });
 
@@ -433,7 +453,7 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
       expect(fixture("reactivate").error).toBeNull();
       await legacySubmit(page, site.uploadBlockPage.link, { inline_doc: [{ name: "second.txt", type: "text/plain", content: "data:text/plain;base64,c2Vjb25k" }] });
       site.logOffset = fixture("log").size;
-      await installPlugin({ dir: BASE_DIR });
+      await installPlugin(currentPlugin());
       await page.goto(FORMS_URL);
       await expectEntry(page, site.uploadPost, "second.txt");
     });

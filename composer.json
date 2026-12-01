@@ -1,16 +1,37 @@
 {
-    "name": "surveyjs/surveyjs-wordpress-dev",
-    "description": "Development tools for SurveyJS Forms and SurveyJS Forms Add-on (code checks). The plugin itself is src/trunk.",
-    "type": "project",
-    "minimum-stability": "alpha",
-    "prefer-stable": true,
+    "name": "surveyjs/surveyjs-forms",
+    "description": "SurveyJS Forms: contact forms, surveys and quizzes powered by SurveyJS, with an AI assistant.",
+    "type": "wordpress-plugin",
+    "keywords": ["wordpress", "wordpress-plugin", "surveyjs", "forms", "survey"],
+    "homepage": "https://wordpress.org/plugins/surveyjs/",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Devsoft Baltic OÜ",
+            "homepage": "https://surveyjs.io/"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "composer/installers": "^1.0 || ^2.0"
+    },
     "require-dev": {
         "automattic/vipwpcs": "3.1.0",
         "phpcompatibility/php-compatibility": "10.0.0-alpha2",
         "phpcompatibility/phpcompatibility-wp": "3.0.0-alpha2"
     },
+    "replace": {
+        "wp-plugin/surveyjs": "self.version",
+        "wpackagist-plugin/surveyjs": "self.version"
+    },
+    "extra": {
+        "installer-name": "surveyjs"
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true,
     "config": {
         "allow-plugins": {
+            "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
     }

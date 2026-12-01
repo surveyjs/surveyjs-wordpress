@@ -2,7 +2,7 @@
 <ruleset name="SurveyJS">
     <description>WordPress VIP (as the VIP Code Analysis Bot) and PHP compatibility with "Requires PHP". WordPressVIPMinimum runs separately: inside WordPress-VIP-Go some of its errors are downgraded.</description>
 
-    <file>src/trunk</file>
+    <file>.</file>
 
     <rule ref="WordPress-VIP-Go"/>
     <rule ref="PHPCompatibilityWP"/>
@@ -16,4 +16,6 @@
 
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern type="relative">^(\.github|\.tooling|\.wordpress-org|blob-report|dist|playwright-report|scripts|test-results|tests)/*</exclude-pattern>
+    <exclude-pattern type="relative">^playwright\.config\.js$</exclude-pattern>
 </ruleset>

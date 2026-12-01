@@ -7,7 +7,7 @@ This program is free software; you can redistribute it and/or modify it under th
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-The plugin is `src/trunk`. The same notice and the full license text ship with the plugin in [`src/trunk/license.txt`](src/trunk/license.txt).
+The plugin is the repository root without the development files marked `export-ignore` in `.gitattributes`. The same notice and the full license text ship with the plugin in [`license.txt`](license.txt).
 
 ## Third-party libraries
 
@@ -15,10 +15,10 @@ SurveyJS Forms includes the libraries below. Each library keeps its own license;
 
 | Library | Folder | License | License text |
 |---|---|---|---|
-| SurveyJS Form Library (survey-core, survey-js-ui, translations, linter), © 2015-2026 Devsoft Baltic OÜ | `src/trunk/libs/library/`; `src/trunk/isolated/survey-core.min.css` is generated from `libs/library/survey-core.min.css` | MIT | `libs/library/LICENSE` |
-| markdown-it 14.1.0, © 2014 Vitaly Puzrin, Alex Kocharin; the file also contains linkify-it, mdurl, uc.micro, punycode.js (MIT) and entities (BSD-2-Clause) | `src/trunk/libs/markdown-it/` | MIT | `libs/markdown-it/LICENSE` |
-| Monaco Editor 0.52.2, © 2016 - present Microsoft Corporation | `src/trunk/libs/monaco/` | MIT | `libs/monaco/LICENSE`; included components: `libs/monaco/ThirdPartyNotices.txt` |
-| [Codicons](https://github.com/microsoft/vscode-codicons), © Microsoft Corporation | `src/trunk/libs/monaco/vs/base/browser/ui/codicons/codicon/codicon.ttf` | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | — |
+| SurveyJS Form Library (survey-core, survey-js-ui, translations, linter), © 2015-2026 Devsoft Baltic OÜ | `libs/library/`; `isolated/survey-core.min.css` is generated from `libs/library/survey-core.min.css` | MIT | `libs/library/LICENSE` |
+| markdown-it 14.1.0, © 2014 Vitaly Puzrin, Alex Kocharin; the file also contains linkify-it, mdurl, uc.micro, punycode.js (MIT) and entities (BSD-2-Clause) | `libs/markdown-it/` | MIT | `libs/markdown-it/LICENSE` |
+| Monaco Editor 0.52.2, © 2016 - present Microsoft Corporation | `libs/monaco/` | MIT | `libs/monaco/LICENSE`; included components: `libs/monaco/ThirdPartyNotices.txt` |
+| [Codicons](https://github.com/microsoft/vscode-codicons), © Microsoft Corporation | `libs/monaco/vs/base/browser/ui/codicons/codicon/codicon.ttf` | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) | — |
 
 ## GNU General Public License, version 2
 

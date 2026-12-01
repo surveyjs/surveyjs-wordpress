@@ -112,31 +112,31 @@ The screenshots were taken before 3.2.8. Screenshots 2–4 show Survey Creator, 
 
 **Admin UI with your SurveyJS forms:**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-1.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-1.png?raw=true)
 
 **Survey Creator: drag-and-drop form building (SurveyJS Forms Add-on):**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-2.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-2.png?raw=true)
 
 **Survey Creator: GUI for conditional rules (SurveyJS Forms Add-on):**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-3.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-3.png?raw=true)
 
 **Survey Creator: Theme Editor (SurveyJS Forms Add-on):**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-4.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-4.png?raw=true)
 
 **Add a block with your SurveyJS form:**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-5.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-5.png?raw=true)
 
 **Embed and publish your form:**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-6.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-6.png?raw=true)
 
 **View the result:**
 
-![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/src/assets/screenshot-7.png?raw=true)
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-7.png?raw=true)
 
 ## Requirements
 
@@ -161,6 +161,20 @@ The screenshots were taken before 3.2.8. Screenshots 2–4 show Survey Creator, 
 1. Inside your admin area, go to Plugins > Add New Plugin.
 1. Click Upload Plugin and then click Install now.
 1. Once installed, activate the plugin.
+
+**Install with Composer**
+
+The plugin is the Packagist package `surveyjs/surveyjs-forms` (`type: wordpress-plugin`); it installs into the `surveyjs` plugin folder.
+
+```sh
+composer config allow-plugins.composer/installers true
+composer require surveyjs/surveyjs-forms
+```
+
+- Without `allow-plugins` for `composer/installers` the plugin ends up in `vendor/`, where WordPress doesn't load it.
+- `extra.installer-paths` in your root `composer.json` is needed only when plugins are not in `wp-content/plugins/`: Bedrock already has `web/app/plugins/{$name}/`, a WordPress VIP repository needs `plugins/{$name}/`.
+- The package replaces `wp-plugin/surveyjs` (WP Packages) and `wpackagist-plugin/surveyjs` (WPackagist), the same plugin under other names: if your root `composer.json` already requires one of them, Composer installs `surveyjs/surveyjs-forms` into the same `surveyjs/` folder instead.
+- For SurveyJS Forms Add-on too, require `surveyjs/surveyjs-forms-addon` instead: it installs both plugins with matching versions.
 
 **SurveyJS Forms Add-on (optional)**
 
@@ -224,7 +238,7 @@ SurveyJS Forms owns all data (the `sjs_form` post type and the `{prefix}sjs_resu
 
 ### File storage
 
-Files from File Upload questions go through a storage object; the default one (`SurveyJS_Uploads_Storage`, `src/trunk/file_storage.php`) keeps them in `wp_upload_dir()['basedir'] . '/surveyjs'` and uses only `copy`, `fopen`, `is_file`, `filesize` and `unlink` there (no `realpath`, `scandir`, `rename` or `chmod`), so it works unchanged on Apache, Nginx, WordPress VIP (`vip://`) and [S3 Uploads](https://github.com/humanmade/S3-Uploads) (`s3://`). It writes `.htaccess`/`index.php` into the folder only when the folder is not on a stream wrapper.
+Files from File Upload questions go through a storage object; the default one (`SurveyJS_Uploads_Storage`, `file_storage.php`) keeps them in `wp_upload_dir()['basedir'] . '/surveyjs'` and uses only `copy`, `fopen`, `is_file`, `filesize` and `unlink` there (no `realpath`, `scandir`, `rename` or `chmod`), so it works unchanged on Apache, Nginx, WordPress VIP (`vip://`) and [S3 Uploads](https://github.com/humanmade/S3-Uploads) (`s3://`). It writes `.htaccess`/`index.php` into the folder only when the folder is not on a stream wrapper.
 
 - **Key.** Every file is identified by a key: `[A-Za-z0-9][A-Za-z0-9._-]*`, up to 191 characters, no `/` or `..`. The storage generates it; the plugin never accepts a path or URL from the browser.
 - **Answer value.** The `content` of a file answer is the download link `admin-ajax.php?action=SurveyJS_DownloadFile&file=<key>` (it opens for users with the download capability, others are sent to the login page). Older entries keep the direct address `…/uploads/surveyjs/<key>`; both, and a bare key, are read by `SurveyJS_Uploaded_Files::key( $content )` / `stored_name( $file )`.
@@ -327,7 +341,7 @@ All of them are optional; form answers are never sent to them, except to Akismet
 
 - **SurveyJS UI Builder** (surveyjs.io): only when the user clicks Open in free UI Builder. The form ID, name, form JSON and theme JSON are sent. [Terms of Use](https://surveyjs.io/terms-use), [Privacy Policy](https://surveyjs.io/privacy-policy).
 - **SurveyJS documentation MCP server** (`https://mcp.surveyjs.io/mcp`, Streamable HTTP, no auth): only when the AI connection is on and a connected AI app calls `surveyjs-search-docs` or `surveyjs-find-api-docs`. The search words (or class and property name) are sent with `wp_safe_remote_post()`; nothing about the site. URL filter: `surveyjs_ai_docs_server_url`.
-- **Google reCAPTCHA**, **Cloudflare Turnstile** and **hCaptcha**: only when chosen in Settings and turned on for a form. See "External services" in `src/trunk/readme.txt`.
+- **Google reCAPTCHA**, **Cloudflare Turnstile** and **hCaptcha**: only when chosen in Settings and turned on for a form. See "External services" in `readme.txt`.
 - **Akismet** (through the Akismet plugin's `Akismet::http_post()`): only when Akismet is active and connected and "Check entries with Akismet" is on for a form. The respondent's name, email, website and text answers, IP address and user agent are sent.
 - **Slack** (`https://hooks.slack.com/services/…`): only when an administrator connects a Slack incoming webhook on Settings > Integrations (a short "connected" message is posted then and on Test) and adds a Slack integration to a form. The message with the heading, the answers chosen in its text and a link to the entry is sent for each entry. [Terms](https://slack.com/terms-of-service), [Privacy Policy](https://slack.com/trust/privacy/privacy-policy).
 - **Mailchimp** (`https://<dc>.api.mailchimp.com/3.0`): only when an administrator connects a Mailchimp API key and adds a Mailchimp integration to a form. Connecting reads the account name and email; the form editor reads the audiences and their merge fields; each entry sends the respondent's email, the mapped merge fields and the tags. [Terms](https://mailchimp.com/legal/terms/), [Privacy Policy](https://www.intuit.com/privacy/statement/).
@@ -350,14 +364,14 @@ UI Builder messages have `source: "surveyjs-ui-builder"`, editor messages `sourc
 
 ### Development
 
-- Plugin source: `src/trunk` (published to WordPress.org); WordPress.org assets: `src/assets`. The user-facing readme is `src/trunk/readme.txt`.
+- Plugin source: the repository root. Development files (tests, scripts, tool configs, this README) are marked `export-ignore` in `.gitattributes`, so the WordPress.org zip (`git archive --prefix=surveyjs/ HEAD`) and the Composer package `surveyjs/surveyjs-forms` contain only the plugin. A new development file or folder at the root needs an `export-ignore` line; CI fails when a known development file gets into the zip. WordPress.org assets (banners, icons, screenshots): `.wordpress-org`. The user-facing readme is `readme.txt`.
 - Tests (Playwright): `npm run test:unit`, `npm run test:e2e`. The e2e tests run against the demo site (`demo/`, `docker compose`, http://localhost:9876; override with `WP_BASE_URL`, `WP_USERNAME`, `WP_PASSWORD`, `MAILPIT_URL`; set `WP_CONTAINER` for the tests that run PHP in the container).
-- Templates: `npm run update-templates [-- <local checkout>]` replaces `src/trunk/templates/` with the templates repository (latest commit or a local checkout); `source.txt` records the commit. Category labels come from `categories.json` in the templates repository root and are generated into `categories.php` as literal `__()` calls; the script fails if the file is missing or a category folder has no label.
+- Templates: `npm run update-templates [-- <local checkout>]` replaces `templates/` with the templates repository (latest commit or a local checkout); `source.txt` records the commit. Category labels come from `categories.json` in the templates repository root and are generated into `categories.php` as literal `__()` calls; the script fails if the file is missing or a category folder has no label.
 
 **Update test site** (`sandboxes/pro-update-test/`, http://localhost:9905, user `sandbox` / password `sandbox`). Run the scripts in Git Bash with Docker running.
 
 - `setup.sh` starts the containers, installs WordPress and runs `reset.sh`.
-- `reset.sh [mode]` copies SurveyJS Forms from `git/surveyjs-wordpress/src/trunk` and the add-on from the `git/surveyjs-wordpress-pro` working tree into the site, offers SurveyJS Forms with the version `<current>.1` as an update, and serves an add-on zip with the same version instead of the surveyjs.io download. Modes:
+- `reset.sh [mode]` copies SurveyJS Forms from the `git/surveyjs-wordpress` working tree and the add-on from the `git/surveyjs-wordpress-pro` working tree into the site, offers SurveyJS Forms with the version `<current>.1` as an update, and serves an add-on zip with the same version instead of the surveyjs.io download. Modes:
   - no mode: both plugins have the same version; update SurveyJS Forms and check that the add-on follows.
   - `base-older`: the installed add-on gets the version 9.9.9, so the notice asks to update SurveyJS Forms.
   - `pro-older`: the installed add-on gets the version 0.0.1, so the notice asks to update SurveyJS Forms Add-on.

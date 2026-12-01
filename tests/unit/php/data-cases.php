@@ -1,9 +1,9 @@
 <?php
 require __DIR__ . '/wp-stubs.php';
-require __DIR__ . '/../../../src/trunk/service_client.php';
-require __DIR__ . '/../../../src/trunk/submit_time.php';
-require __DIR__ . '/../../../src/trunk/survey_values.php';
-require __DIR__ . '/../../../src/trunk/form_settings.php';
+require __DIR__ . '/../../../service_client.php';
+require __DIR__ . '/../../../submit_time.php';
+require __DIR__ . '/../../../survey_values.php';
+require __DIR__ . '/../../../form_settings.php';
 
 function test_settings( $stored ) {
     return SurveyJS_Form_Settings::get( (object) array( 'settings' => json_encode( $stored ), 'theme' => '' ) );

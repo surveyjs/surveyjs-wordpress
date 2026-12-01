@@ -10,7 +10,7 @@
 		"https://downloads.wordpress.org/plugin/ninja-forms.3.15.7.zip"
 	],
 	"mappings": {
-		"wp-content/plugins/surveyjs": "./src/trunk",
+		"wp-content/plugins/surveyjs": ".",
 		"wp-content/mu-plugins/sjs-e2e-mailpit.php": "./tests/e2e/mailpit.php"
 	},
 	"config": {

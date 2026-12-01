@@ -3,9 +3,9 @@ const path = require("path");
 const Module = require("module");
 
 const root = path.resolve(__dirname, "..");
-const library = path.join(root, "src/trunk/libs/library");
+const library = path.join(root, "libs/library");
 const creatorFile = path.resolve(process.argv[2] || path.join(root, "../surveyjs-wordpress-pro/libs/survey-creator-core/survey-creator-core.min.js"));
-const output = path.join(root, "src/trunk/ai/json-checks.md");
+const output = path.join(root, "ai/json-checks.md");
 
 // The UMD bundles of the linter and of Creator require "survey-core"; both must get the plugin's own copy.
 const resolve = Module._resolveFilename;

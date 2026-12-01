@@ -3,7 +3,7 @@ const path = require("path");
 const vm = require("vm");
 const { test, expect } = require("@playwright/test");
 
-const trunk = path.join(__dirname, "../../src/trunk");
+const pluginDir = path.join(__dirname, "../..");
 
 function loadLinter() {
   const context = { console, setTimeout, clearTimeout, navigator: { userAgent: "node" } };
@@ -11,7 +11,7 @@ function loadLinter() {
   context.self = context;
   vm.createContext(context);
   for (const file of ["survey.core.min.js", "survey.linter.min.js"]) {
-    vm.runInContext(fs.readFileSync(path.join(trunk, "libs/library", file), "utf8"), context, { filename: file });
+    vm.runInContext(fs.readFileSync(path.join(pluginDir, "libs/library", file), "utf8"), context, { filename: file });
   }
   return context.SurveyLinter;
 }
@@ -26,10 +26,10 @@ function templateForms(dir) {
 
 test("the bundled templates have no linter findings", () => {
   const linter = loadLinter();
-  const forms = templateForms(path.join(trunk, "templates"));
+  const forms = templateForms(path.join(pluginDir, "templates"));
   expect(forms.length).toBeGreaterThan(0);
   const findings = forms.flatMap((file) => linter.lintSurvey(JSON.parse(fs.readFileSync(file, "utf8"))).findings
-    .map((finding) => `${path.relative(trunk, file).split(path.sep).join("/")}: ${finding.ruleId} at ${finding.path}: ${finding.message}`));
+    .map((finding) => `${path.relative(pluginDir, file).split(path.sep).join("/")}: ${finding.ruleId} at ${finding.path}: ${finding.message}`));
   expect(findings).toEqual([]);
 });
 

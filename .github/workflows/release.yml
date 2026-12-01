@@ -7,7 +7,7 @@ on:
         description: Version to release, x.y.z (the tag is created after the checks)
         required: true
       publish:
-        description: Publish the GitHub release (creates the tag) and deploy to wordpress.org; each step waits for approval
+        description: Publish the GitHub release (creates the tag, Packagist picks it up) and deploy to wordpress.org; each step waits for approval
         type: boolean
         default: false
 
@@ -31,15 +31,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - working-directory: src/trunk
-        run: |
+      - run: |
           fail=0
-          need() { grep -qF -- "$2" "$1" || { echo "::error file=src/trunk/$1::\"$2\" not found"; fail=1; }; }
+          need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
           need surveyjs.php "define( 'SURVEYJS_VERSION', '$VERSION' );"
           need readme.txt "Stable tag: $VERSION"
           need libs/library/survey.core.min.js " v$VERSION"
           if [ "$(grep -c "^= $VERSION =" readme.txt)" -lt 2 ]; then
-            echo "::error file=src/trunk/readme.txt::Changelog and Upgrade Notice need a \"= $VERSION =\" entry"
+            echo "::error file=readme.txt::Changelog and Upgrade Notice need a \"= $VERSION =\" entry"
             fail=1
           fi
           exit "$fail"
@@ -121,7 +120,7 @@ jobs:
         env:
           SLUG: surveyjs
           BUILD_DIR: dist/surveyjs
-          ASSETS_DIR: src/assets
+          ASSETS_DIR: .wordpress-org
           SVN_USERNAME: dry-run
           SVN_PASSWORD: dry-run
           HOME: ${{ runner.temp }}
@@ -157,7 +156,34 @@ jobs:
         env:
           SLUG: surveyjs
           BUILD_DIR: dist/surveyjs
-          ASSETS_DIR: src/assets
+          ASSETS_DIR: .wordpress-org
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           HOME: ${{ runner.temp }}
+
+  packagist:
+    name: Packagist
+    needs: github-release
+    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: packagist
+    steps:
+      - env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_API_TOKEN: ${{ secrets.PACKAGIST_API_TOKEN }}
+        run: |
+          if [ -n "$PACKAGIST_API_TOKEN" ]; then
+            curl -fsS -X POST -H "Content-Type: application/json" \
+              "https://packagist.org/api/update-package?username=$PACKAGIST_USERNAME&apiToken=$PACKAGIST_API_TOKEN" \
+              -d "{\"repository\":{\"url\":\"https://github.com/$GITHUB_REPOSITORY\"}}" || echo "::warning::update-package failed, waiting for the GitHub webhook"
+          fi
+          for attempt in $(seq 40); do
+            if curl -fsS "https://repo.packagist.org/p2/surveyjs/surveyjs-forms.json?t=$attempt" | grep -qF "\"version\":\"$VERSION\""; then
+              echo "surveyjs/surveyjs-forms $VERSION is on Packagist"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::surveyjs/surveyjs-forms $VERSION did not appear on Packagist within 20 minutes"
+          exit 1

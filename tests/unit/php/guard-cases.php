@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/wp-stubs.php';
-require __DIR__ . '/../../../src/trunk/guard.php';
+require __DIR__ . '/../../../guard.php';
 require __DIR__ . '/fixtures/surveyjs-forms-addon/surveyjs-forms-addon.php';
 
 class Test_Admin_Bar {

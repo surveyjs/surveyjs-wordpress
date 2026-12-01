@@ -30,14 +30,22 @@ jobs:
       - env:
           RELEASE_VERSION: ${{ inputs.release-version }}
         run: |
-          version="$(sed -nE 's/^Version:[[:space:]]*([^[:space:]]+).*/\1/p' src/trunk/surveyjs.php)"
+          version="$(sed -nE 's/^Version:[[:space:]]*([^[:space:]]+).*/\1/p' surveyjs.php)"
           if [ -n "$RELEASE_VERSION" ] && [ "$version" != "$RELEASE_VERSION" ]; then
-            echo "::error file=src/trunk/surveyjs.php::Version is $version, the release is $RELEASE_VERSION"
+            echo "::error file=surveyjs.php::Version is $version, the release is $RELEASE_VERSION"
             exit 1
           fi
           mkdir -p dist
-          git archive --format=zip --prefix=surveyjs/ -o "dist/surveyjs-$version.zip" HEAD:src/trunk
+          git archive --format=zip --prefix=surveyjs/ -o "dist/surveyjs-$version.zip" HEAD
           unzip -q "dist/surveyjs-$version.zip" -d dist
+          for dev in .github .gitattributes .gitignore .wordpress-org .wp-env.json README.md LICENSE.md composer.json composer.lock \
+            package.json package-lock.json phpcs.xml.dist playwright.config.js scripts tests; do
+            if [ -e "dist/surveyjs/$dev" ]; then
+              echo "::error file=.gitattributes::$dev must not be in the plugin zip, add it to export-ignore"
+              exit 1
+            fi
+          done
+          COMPOSER_ROOT_VERSION="$version" composer validate
           (cd dist && sha256sum "surveyjs-$version.zip" | tee SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

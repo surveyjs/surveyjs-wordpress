@@ -5,7 +5,7 @@ const { execFileSync } = require("child_process");
 
 const REPOSITORY = "https://github.com/surveyjs/templates.git";
 const root = path.join(__dirname, "..");
-const target = path.join(root, "src", "trunk", "templates");
+const target = path.join(root, "templates");
 
 function git(args, cwd) {
   return execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
@@ -80,7 +80,7 @@ try {
   fs.writeFileSync(path.join(target, CATEGORIES_PHP), categoriesPhp(labels));
   const commit = git(["rev-parse", "HEAD"], source.dir);
   fs.writeFileSync(path.join(target, "source.txt"), `${REPOSITORY} ${commit}\n`);
-  console.log(`src/trunk/templates: ${files.length} files, ${labels.length} categories from ${commit}`);
+  console.log(`templates: ${files.length} files, ${labels.length} categories from ${commit}`);
 } finally {
   if (source.temporary) fs.rmSync(source.dir, { recursive: true, force: true });
 }
