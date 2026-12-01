@@ -903,6 +903,10 @@
 
     function onSourceChange(tab) {
         sources[tab] = models[tab].getValue(monaco.editor.EndOfLinePreference.LF);
+        if (sources[tab].trim() === "") {
+            models[tab].pushEditOperations([], [{ range: models[tab].getFullModelRange(), text: "{}" }], () => null);
+            return;
+        }
         if (tab === "theme") renderThemePreset();
         closeSaveSnackbar();
         updateState();

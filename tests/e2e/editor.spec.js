@@ -87,6 +87,23 @@ test.describe("JSON editor", () => {
     await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
   });
 
+  test("puts {} in place of a cleared JSON and saves it", async ({ page }) => {
+    name = uniqueName("E2E cleared");
+    await createSurvey(page, name);
+
+    await page.locator(".monaco-editor .view-lines").click();
+    await page.keyboard.press("ControlOrMeta+A");
+    await page.keyboard.press("Delete");
+    expect(await editorValue(page)).toBe("{}");
+    await expect(page.locator("#wp-sjs-editor-notice")).not.toContainText("Config:");
+    await expect(page.frameLocator("#wp-sjs-preview").getByText("What is your name?")).toHaveCount(0);
+
+    await saveSurvey(page);
+    await page.reload();
+    await expect(page.locator(".monaco-editor")).toBeVisible();
+    expect(await editorValue(page)).toBe("{}");
+  });
+
   test("toggles the GDPR agreement with a checkbox", async ({ page }) => {
     name = uniqueName("E2E GDPR");
     await createSurvey(page, name, { pages: [{ name: "page1", elements: [{ type: "text", name: "q1" }] }, { name: "page2", elements: [{ type: "text", name: "q2" }] }] });
