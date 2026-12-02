@@ -244,54 +244,46 @@
 
         const captcha = config.captcha ? createCaptcha(config.captcha, container) : null;
         if (captcha) {
-            const messages = config.captcha.messages;
-            let saved = false;
             const updateCaptcha = () => captcha.show(survey.isCompleteButtonVisible);
             survey.registerFunctionOnPropertyValueChanged("isCompleteButtonVisible", updateCaptcha);
             survey.onCurrentPageChanged.add(updateCaptcha);
             survey.onComplete.add(updateCaptcha);
-            // Saving happens before completion so that a rejected CAPTCHA leaves the respondent on the form with the answers.
-            survey.onCompleting.add((sender, options) => {
-                if (saved) return;
-                return captcha.token()
-                    .then((token) => {
-                        if (!token) return Promise.reject(messages.required);
-                        sender.notify(sender.getLocalizationString("savingData"), "saving");
-                        return saveResult(sender.data, { CaptchaToken: token });
-                    })
-                    .then((response) => {
-                        if (response.ok) {
-                            saved = true;
-                            return;
-                        }
-                        return restrictionHtml(response).then((html) => html ? Promise.reject({ restriction: html }) : response.json().then(
-                            (result) => Promise.reject((result && result.data && result.data.message) || messages.failed),
-                            () => Promise.reject(messages.failed)
-                        ));
-                    })
-                    .catch((error) => {
-                        options.allow = false;
-                        if (error && error.restriction) {
-                            showRestriction(container, error.restriction);
-                            return;
-                        }
-                        options.message = typeof error === "string" ? error : messages.failed;
-                        captcha.reset();
-                    });
-            });
             updateCaptcha();
         }
 
-        survey.onComplete.add((sender, options) => {
-            if (captcha) {
-                options.showSaveSuccess();
-                return;
-            }
-            options.showSaveInProgress();
-            saveResult(sender.data, {})
-                .then((response) => response.ok ? options.showSaveSuccess() : restrictionHtml(response).then((html) => html ? showRestriction(container, html) : response.text().then((text) => options.showSaveError(text))))
-                .catch(() => options.showSaveError());
+        const failedMessage = config.submitFailedMessage;
+        let saved = false;
+        // Saving happens before completion so that a rejected entry (CAPTCHA, honeypot, stop words) leaves the respondent on the form with the answers.
+        survey.onCompleting.add((sender, options) => {
+            if (saved) return;
+            return (captcha ? captcha.token() : Promise.resolve(""))
+                .then((token) => {
+                    if (captcha && !token) return Promise.reject(config.captcha.messages.required);
+                    sender.notify(sender.getLocalizationString("savingData"), "saving");
+                    return saveResult(sender.data, captcha ? { CaptchaToken: token } : {});
+                })
+                .then((response) => {
+                    if (response.ok) {
+                        saved = true;
+                        return;
+                    }
+                    return restrictionHtml(response).then((html) => html ? Promise.reject({ restriction: html }) : response.json().then(
+                        (result) => Promise.reject((result && result.data && result.data.message) || failedMessage),
+                        () => Promise.reject(failedMessage)
+                    ));
+                })
+                .catch((error) => {
+                    options.allow = false;
+                    if (error && error.restriction) {
+                        showRestriction(container, error.restriction);
+                        return;
+                    }
+                    options.message = typeof error === "string" ? error : failedMessage;
+                    if (captcha) captcha.reset();
+                });
         });
+
+        survey.onComplete.add((sender, options) => options.showSaveSuccess());
 
         // Uploaded files are not public: the preview shows them through the signed link returned by the upload,
         // and only the respondent who uploaded a file has the token that deletes it.

@@ -564,6 +564,7 @@ JS;
             'transparentBackground' => $style['transparentBackground'],
             'saveResultUrl' => add_query_arg(array('action' => 'SurveyJS_SaveResult'), admin_url('admin-ajax.php')),
             'saveResultNonce' => wp_create_nonce('surveyjs-save-result'),
+            'submitFailedMessage' => __( 'The form could not be submitted. Please try again.', 'surveyjs' ),
             'uploadFilesUrl' => add_query_arg(array('action' => 'SurveyJS_UploadFiles'), admin_url('admin-ajax.php')),
             'uploadFilesNonce' => wp_create_nonce('surveyjs-upload-files'),
             'deleteFileUrl' => add_query_arg(array('action' => 'SurveyJS_DeleteFile'), admin_url('admin-ajax.php')),

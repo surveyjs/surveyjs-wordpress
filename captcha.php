@@ -86,7 +86,6 @@ class SurveyJS_Captcha {
             'action'   => self::V3_ACTION,
             'messages' => array(
                 'required' => __( 'Please complete the CAPTCHA.', 'surveyjs' ),
-                'failed'   => __( 'The form could not be submitted. Please try again.', 'surveyjs' ),
             ),
         );
     }
@@ -113,12 +112,12 @@ class SurveyJS_Captcha {
         }
         $result = json_decode( wp_remote_retrieve_body( $response ), true );
         if ( ! is_array( $result ) || empty( $result['success'] ) ) {
-            return new WP_Error( 'captcha_failed', __( 'CAPTCHA verification failed. Please try again.', 'surveyjs' ) );
+            return new WP_Error( 'captcha_failed', SurveyJS_Spam::message() );
         }
         if ( 'recaptcha_v3' === $captcha['type'] ) {
             $score = (float) ( $result['score'] ?? 0 );
             if ( $score < $captcha['threshold'] || self::V3_ACTION !== ( $result['action'] ?? '' ) ) {
-                return new WP_Error( 'captcha_low_score', __( 'The submission looks like spam and was not accepted.', 'surveyjs' ) );
+                return new WP_Error( 'captcha_low_score', SurveyJS_Spam::message() );
             }
         }
         return true;

@@ -14,7 +14,7 @@ async function setCaptcha(page, type, siteKey = "", secretKey = "") {
   await page.getByLabel("Site Key", { exact: true }).fill(siteKey);
   await page.getByLabel("Secret Key", { exact: true }).fill(secretKey);
   // The CAPTCHA tab saves with the Save button next to its title, shown only while something changed.
-  const save = page.locator(".wp-sjs-settings__save");
+  const save = page.locator("#wp-sjs-settings-sjs-captcha-section .wp-sjs-settings__save");
   if (await save.isVisible()) {
     await save.click();
     await expect(page.locator(".wp-sjs-snackbar.is-success")).toContainText("Settings saved.");
@@ -120,7 +120,7 @@ test.describe("CAPTCHA", () => {
     const saved = page.waitForResponse(r => r.url().includes("action=SurveyJS_SaveResult"));
     await page.getByRole("button", { name: "Complete" }).click();
     expect((await saved).status()).toBe(403);
-    await expect(page.getByText("CAPTCHA verification failed. Please try again.")).toBeVisible();
+    await expect(page.getByText("We couldn't accept your submission because it was flagged as possible spam. Please review your answers and try again. If the problem persists, contact the site owner.")).toBeVisible();
     await expect(page.getByLabel("What is your name?")).toHaveValue("Bot");
 
     await page.goto(`/wp-admin/admin.php?page=surveyjs_results&id=${surveyId}`);

@@ -1354,6 +1354,10 @@ class SurveyJS_AI_Abilities {
                 'configured' => SurveyJS_Captcha::is_configured(),
                 'note'       => 'A form uses CAPTCHA when its setting captchaEnabled is true and CAPTCHA is configured here.',
             ),
+            'stop_words'           => array(
+                'count' => count( SurveyJS_Spam::stop_words() ),
+                'note'  => 'A form rejects entries that contain any of the site\'s stop words when its setting stopWordsEnabled is true and the list is not empty.',
+            ),
             'akismet'              => array(
                 'available' => SurveyJS_Akismet::is_available(),
                 'note'      => 'A form checks entries with Akismet when its setting akismetEnabled is true and the Akismet plugin is active and connected to an Akismet account.',
@@ -1474,7 +1478,8 @@ class SurveyJS_AI_Abilities {
             'integrations'            => self::integrations_description(),
             'themeMode'               => '"adaptive": the form takes the look of the WordPress theme; "surveyjs": the form uses its SurveyJS theme JSON.',
             'transparentBackground'   => 'Adaptive mode only: no form background, the page background shows through.',
-            'captchaEnabled'          => 'Protect the form with CAPTCHA. Works only when CAPTCHA is configured for the site (surveyjs-get-site-settings).',
+            'captchaEnabled'          => 'Protect the form with CAPTCHA. Works only when CAPTCHA is configured for the site (surveyjs-get-site-settings). When CAPTCHA fails, the respondent sees an error and the entry is not saved.',
+            'stopWordsEnabled'        => 'Reject entries that contain any of the site\'s stop words (whole words, any case): the respondent sees an error and the entry is not saved. Works only when the site\'s stop word list is not empty (surveyjs-get-site-settings).',
             'akismetEnabled'          => 'Check entries with Akismet; flagged entries are saved as spam without emails. Works only when Akismet is available (surveyjs-get-site-settings). Sends the respondent\'s name, email, website, text answers, IP address and browser to Akismet.',
             'minSubmitTimeEnabled'    => 'Reject entries sent sooner than minSubmitTime seconds after the form was opened. New forms have it on; forms without the setting have it off. Respondents do not notice it: the form waits until the time has passed.',
             'minSubmitTime'           => 'Minimum time in seconds, 1 to ' . SurveyJS_Submit_Time::MAX_SECONDS . '.',

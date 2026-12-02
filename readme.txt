@@ -21,7 +21,7 @@ SurveyJS Forms builds contact forms, surveys, quizzes and multi-page forms of an
 
 = Contact forms with email =
 * Email notification with Reply-To, CC and BCC, auto-reply, HTML emails, file attachments and a test email.
-* Spam protection: honeypot, minimum time to submit, Akismet, Google reCAPTCHA, Cloudflare Turnstile and hCaptcha.
+* Spam protection: honeypot, minimum time to submit, stop words, Akismet, Google reCAPTCHA, Cloudflare Turnstile and hCaptcha. When CAPTCHA, the honeypot or stop words reject an entry, the respondent sees an error and can try again.
 
 = Integrations =
 * **Slack**: post each entry to a channel.

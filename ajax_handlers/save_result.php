@@ -14,6 +14,7 @@ class SurveyJS_SaveResult extends SurveyJS_AJAX_Handler {
             if(!check_ajax_referer( 'surveyjs-save-result' )) exit;
             $honeypot = sanitize_text_field( wp_unslash( $_POST['Website'] ?? '' ) );
             if ( '' !== $honeypot ) {
+                SurveyJS_Spam::reject();
                 return;
             }
             $SurveyId = absint( wp_unslash( $_POST['SurveyId'] ?? 0 ) );
@@ -42,6 +43,10 @@ class SurveyJS_SaveResult extends SurveyJS_AJAX_Handler {
                     wp_send_json_error( array( 'message' => $submit_time->get_error_message() ), 403 );
                     return;
                 }
+            }
+            if ( SurveyJS_Spam::stop_words_enabled( $settings ) && SurveyJS_Spam::has_stop_words( json_decode( $Json, true ) ) ) {
+                SurveyJS_Spam::reject();
+                return;
             }
             if ( SurveyJS_Captcha::is_enabled( $settings ) ) {
                 $captcha = SurveyJS_Captcha::verify( sanitize_text_field( wp_unslash( $_POST['CaptchaToken'] ?? '' ) ) );

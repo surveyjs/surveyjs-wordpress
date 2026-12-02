@@ -12,11 +12,12 @@ class SurveyJS_SettingsPage {
     // saved), and the sections each tab shows. Sections of other plugins (the Add-on) go to the Add-on tab.
     const TAB_KEYS = array(
         'general' => array( 'store_ip', SurveyJS_Form_Stats::SETTING, 'entry_retention_days', 'uninstall_data' ),
-        'spam'    => array( 'captcha_type', 'captcha_site_key', 'captcha_secret_key', 'captcha_threshold' ),
+        'spam'    => array( 'captcha_type', 'captcha_site_key', 'captcha_secret_key', 'captcha_threshold', SurveyJS_Spam::STOP_WORDS_SETTING ),
     );
     const TAB_SECTIONS = array(
-        'sjs-data-section'    => 'general',
-        'sjs-captcha-section' => 'spam',
+        'sjs-data-section'       => 'general',
+        'sjs-captcha-section'    => 'spam',
+        'sjs-stop-words-section' => 'spam',
     );
     const ADDON_TAB = 'addon';
     // Tabs whose settings only work together (the CAPTCHA service and its keys) keep a Save button; with
@@ -154,6 +155,8 @@ class SurveyJS_SettingsPage {
 		add_settings_field( 'captcha_site_key', esc_html__( 'Site Key', 'surveyjs' ), array( $this, 'captcha_site_key_render' ), 'surveyjs-settings-page', 'sjs-captcha-section', array( 'label_for' => 'sjs-captcha-site-key' ) );
 		add_settings_field( 'captcha_secret_key', esc_html__( 'Secret Key', 'surveyjs' ), array( $this, 'captcha_secret_key_render' ), 'surveyjs-settings-page', 'sjs-captcha-section', array( 'label_for' => 'sjs-captcha-secret-key' ) );
 		add_settings_field( 'captcha_threshold', esc_html__( 'Score Threshold', 'surveyjs' ), array( $this, 'captcha_threshold_render' ), 'surveyjs-settings-page', 'sjs-captcha-section', array( 'label_for' => 'sjs-captcha-threshold' ) );
+		add_settings_section( 'sjs-stop-words-section', esc_html__( 'Stop Words', 'surveyjs' ), array( $this, 'stop_words_section' ), 'surveyjs-settings-page' );
+		add_settings_field( SurveyJS_Spam::STOP_WORDS_SETTING, esc_html__( 'Words and phrases', 'surveyjs' ), array( $this, 'stop_words_render' ), 'surveyjs-settings-page', 'sjs-stop-words-section', array( 'label_for' => 'sjs-stop-words' ) );
 
 		do_action( 'surveyjs_register_settings', self::PAGE, self::OPTION_GROUP );
     }
@@ -175,6 +178,7 @@ class SurveyJS_SettingsPage {
 		$secret = sanitize_text_field( $input['captcha_secret_key'] ?? '' );
 		$sanitized['captcha_secret_key'] = '' !== $secret ? $secret : sanitize_text_field( $current['captcha_secret_key'] ?? '' );
 		$sanitized['captcha_threshold'] = SurveyJS_Captcha::sanitize_threshold( $input['captcha_threshold'] ?? ( $current['captcha_threshold'] ?? SurveyJS_Captcha::DEFAULT_THRESHOLD ) );
+		$sanitized[ SurveyJS_Spam::STOP_WORDS_SETTING ] = SurveyJS_Spam::sanitize_stop_words( $input[ SurveyJS_Spam::STOP_WORDS_SETTING ] ?? ( $current[ SurveyJS_Spam::STOP_WORDS_SETTING ] ?? '' ) );
 		// Saved from one tab: the keys of the other tabs keep their saved values (or stay unset, so their defaults
 		// apply), as their unchecked checkboxes are simply not in this form.
 		if ( isset( self::TAB_KEYS[ self::$saving_tab ] ) ) {
@@ -234,6 +238,17 @@ class SurveyJS_SettingsPage {
 		$settings = SurveyJS_Captcha::settings();
 		echo "<input type='number' name='surveyjs-settings[captcha_threshold]' id='sjs-captcha-threshold' value='" . esc_attr( $settings['threshold'] ) . "' min='0' max='1' step='0.1'" . disabled( 'recaptcha_v3' !== $settings['type'], true, false ) . '/>';
 		echo '<p class="description">' . esc_html__( 'reCAPTCHA v3 only. Each submission gets a score from 0.0 (bot) to 1.0 (human); submissions below this score are rejected. Default: 0.5.', 'surveyjs' ) . '</p>';
+	}
+
+	public function stop_words_section() {
+		echo '<p>' . esc_html__( 'Block entries that contain these words or phrases, then turn on the check for a form on its Spam Protection tab. The respondent sees an error and the entry is not saved.', 'surveyjs' ) . '</p>';
+	}
+
+	public function stop_words_render() {
+		?>
+		<textarea name="surveyjs-settings[<?php echo esc_attr( SurveyJS_Spam::STOP_WORDS_SETTING ); ?>]" id="sjs-stop-words" rows="8" class="large-text code" aria-describedby="sjs-stop-words-description"><?php echo esc_textarea( implode( "\n", SurveyJS_Spam::stop_words() ) ); ?></textarea>
+		<p class="description" id="sjs-stop-words-description"><?php esc_html_e( 'One word or phrase per line. Case does not matter, and only whole words match: "cash" blocks "Cash" but not "cashew". All answers are checked, except uploaded files.', 'surveyjs' ); ?></p>
+		<?php
 	}
 
 	public function retention_render() {

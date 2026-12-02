@@ -2,7 +2,7 @@
    - Auto tabs (General, Add-on): a setting is saved as soon as it changes: checkboxes and selects at once, fields
      when you leave them or press Enter. A snackbar says it was saved. The Save Changes button is hidden.
    - Manual tabs (Spam Protection: the CAPTCHA service and its keys only work together): a Save button next to the
-     section title, shown only while something is changed.
+     title of each section, shown only while something in that section is changed.
    Without JavaScript the form keeps its Save Changes button. Saving posts the whole tab to options.php, as the
    button does, so SurveyJS_SettingsPage keeps the settings of the other tabs. */
 (function () {
@@ -22,8 +22,8 @@
         }
     }
 
-    function fields() {
-        return Array.from(form.querySelectorAll("input, select, textarea")).filter(function (field) {
+    function fields(scope) {
+        return Array.from((scope || form).querySelectorAll("input, select, textarea")).filter(function (field) {
             return field.name && field.type !== "hidden" && field.type !== "submit";
         });
     }
@@ -40,8 +40,8 @@
         }));
     }
 
-    function changed() {
-        return fields().some(function (field) {
+    function changed(scope) {
+        return fields(scope).some(function (field) {
             return saved.get(field) !== value(field);
         });
     }
@@ -108,9 +108,8 @@
 
     const buttons = [];
     function updateButtons() {
-        const dirty = changed();
         buttons.forEach(function (button) {
-            button.hidden = !dirty;
+            button.hidden = !changed(button.closest(".wp-sjs-settings__section"));
             button.disabled = Boolean(saving);
         });
     }

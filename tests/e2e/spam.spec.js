@@ -60,7 +60,7 @@ test.describe("spam protection", () => {
     return post.link;
   }
 
-  test("drops the entry when the honeypot field is filled", async ({ page }) => {
+  test("rejects the entry with an error when the honeypot field is filled", async ({ page }) => {
     name = uniqueName("E2E honeypot");
     const surveyId = await createSurvey(page, name);
 
@@ -69,10 +69,58 @@ test.describe("spam protection", () => {
     await page.getByLabel("What is your name?").fill("Bot");
     const saved = page.waitForResponse(r => r.url().includes("action=SurveyJS_SaveResult"));
     await page.getByRole("button", { name: "Complete" }).click();
-    expect((await saved).ok()).toBe(true);
+    expect((await saved).status()).toBe(403);
+    await expect(page.getByText("We couldn't accept your submission because it was flagged as possible spam. Please review your answers and try again. If the problem persists, contact the site owner.")).toBeVisible();
+    await expect(page.getByLabel("What is your name?")).toHaveValue("Bot");
 
     await page.goto(`/wp-admin/admin.php?page=surveyjs_results&id=${surveyId}`);
     await expect(page.locator("#the-list .no-items")).toBeVisible();
+  });
+
+  async function saveStopWords(page, words) {
+    await page.goto("/wp-admin/admin.php?page=surveyjs-settings&tab=spam");
+    const field = page.getByLabel("Words and phrases");
+    const current = await field.inputValue();
+    if (current === words) {
+      return current;
+    }
+    await field.fill(words);
+    await page.locator("#wp-sjs-settings-sjs-stop-words-section .wp-sjs-settings__save").click();
+    await expect(page.locator(".wp-sjs-snackbar.is-success")).toContainText("Settings saved.");
+    await expect(page.locator("#wp-sjs-settings-sjs-captcha-section .wp-sjs-settings__save")).toBeHidden();
+    return current;
+  }
+
+  test("rejects an entry with a stop word and keeps the answers, then saves the corrected entry", async ({ page }) => {
+    name = uniqueName("E2E stop words");
+    const surveyId = await createSurvey(page, name);
+    const previousWords = await saveStopWords(page, "casino\nbuy now");
+    try {
+      await saveSpamSettings(page, surveyId, async () => {
+        await page.getByLabel("Reject entries sent too soon after the form opens").uncheck();
+        await page.getByLabel("Reject entries that contain stop words").check();
+      });
+
+      await page.goto(await publish(page, surveyId));
+      await page.getByLabel("What is your name?").fill("Best CASINO in town");
+      const rejected = page.waitForResponse(r => r.url().includes("action=SurveyJS_SaveResult"));
+      await page.getByRole("button", { name: "Complete" }).click();
+      expect((await rejected).status()).toBe(403);
+      await expect(page.getByText("We couldn't accept your submission because it was flagged as possible spam. Please review your answers and try again. If the problem persists, contact the site owner.")).toBeVisible();
+      await expect(page.getByLabel("What is your name?")).toHaveValue("Best CASINO in town");
+
+      await page.getByLabel("What is your name?").fill("Casinos and buyers now");
+      const saved = page.waitForResponse(r => r.url().includes("action=SurveyJS_SaveResult"));
+      await page.getByRole("button", { name: "Complete" }).click();
+      expect((await saved).ok()).toBe(true);
+      await expect(page.locator(".sd-completedpage")).toBeVisible();
+
+      await page.goto(`/wp-admin/admin.php?page=surveyjs_results&id=${surveyId}`);
+      await expect(page.locator("#the-list")).toContainText("Casinos and buyers now");
+      await expect(page.locator("#the-list")).not.toContainText("Best CASINO");
+    } finally {
+      await saveStopWords(page, previousWords);
+    }
   });
 
   test("turns the minimum time on for new forms only", () => {

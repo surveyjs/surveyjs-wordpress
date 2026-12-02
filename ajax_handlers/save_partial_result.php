@@ -34,6 +34,9 @@ class SurveyJS_SavePartialResult extends SurveyJS_AJAX_Handler {
         if ( null === $json ) {
             wp_send_json_error( array( 'message' => 'Invalid form result payload' ), 400 );
         }
+        if ( SurveyJS_Spam::stop_words_enabled( $settings ) && SurveyJS_Spam::has_stop_words( json_decode( $json, true ) ) ) {
+            wp_send_json_success();
+        }
 
         $partial_id = absint( wp_unslash( $_POST['PartialId'] ?? 0 ) );
         $partial_token = sanitize_text_field( wp_unslash( $_POST['PartialToken'] ?? '' ) );

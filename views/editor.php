@@ -306,6 +306,7 @@ class SurveyJS_Editor {
         $list_url = add_query_arg( array( 'page' => 'surveyjs-main-menu' ), admin_url( 'admin.php' ) );
         $captcha_configured = SurveyJS_Captcha::is_configured();
         $akismet_available = SurveyJS_Akismet::is_available();
+        $stop_words_configured = SurveyJS_Spam::stop_words_configured();
         $site_retention_days = SurveyJS_Entry_Retention::site_days();
         $settings_url = add_query_arg( array( 'page' => 'surveyjs-settings' ), admin_url( 'admin.php' ) );
         $tabs = self::tabs( $survey );
@@ -582,7 +583,26 @@ class SurveyJS_Editor {
                                         </p>
                                     </div>
                                 <?php endif; ?>
-                                <p class="description"><?php esc_html_e( 'A hidden honeypot field is always on and blocks simple spam bots.', 'surveyjs' ); ?></p>
+                                <p class="description"><?php esc_html_e( 'A hidden honeypot field is always on and blocks simple spam bots. When CAPTCHA or the honeypot fails, the respondent sees an error and the entry is not saved.', 'surveyjs' ); ?></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><?php esc_html_e( 'Stop words', 'surveyjs' ); ?></th>
+                            <td>
+                                <label><input type="checkbox" data-setting="stopWordsEnabled" <?php disabled( ! $stop_words_configured ); ?> /> <?php esc_html_e( 'Reject entries that contain stop words', 'surveyjs' ); ?></label>
+                                <?php if ( $stop_words_configured ) : ?>
+                                    <p class="description">
+                                        <?php esc_html_e( 'The respondent sees an error and the entry is not saved. The list of stop words is shared by all forms and is set in Settings.', 'surveyjs' ); ?>
+                                        <a href="<?php echo esc_url( SurveyJS_Captcha::settings_url() . '#sjs-stop-words' ); ?>"><?php esc_html_e( 'Edit stop words', 'surveyjs' ); ?></a>
+                                    </p>
+                                <?php else : ?>
+                                    <div class="notice notice-info inline">
+                                        <p>
+                                            <?php esc_html_e( 'The list of stop words is empty, so the check cannot be turned on. Add words and phrases in Settings, then come back here.', 'surveyjs' ); ?>
+                                            <a href="<?php echo esc_url( SurveyJS_Captcha::settings_url() . '#sjs-stop-words' ); ?>"><?php esc_html_e( 'Add stop words in Settings', 'surveyjs' ); ?></a>
+                                        </p>
+                                    </div>
+                                <?php endif; ?>
                             </td>
                         </tr>
                         <tr>

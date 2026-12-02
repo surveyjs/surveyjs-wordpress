@@ -101,6 +101,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     include( __DIR__ . "/integrations/connections.php" );
     include( __DIR__ . "/integrations/integrations.php" );
     SurveyJS_Integrations::load_services();
+    include( __DIR__ . "/spam.php" );
     include( __DIR__ . "/captcha.php" );
     include( __DIR__ . "/akismet.php" );
     include( __DIR__ . "/submit_time.php" );
