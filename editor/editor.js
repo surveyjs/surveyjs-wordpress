@@ -29,6 +29,8 @@
     const uiBuilderButton = document.getElementById("wp-sjs-ui-builder");
     const uiBuilderOrigin = new URL(config.uiBuilderUrl).origin;
     const uiBuilderStatus = document.getElementById("wp-sjs-ui-builder-status");
+    const uploadJsonButton = document.getElementById("wp-sjs-upload-json");
+    const uploadJsonInput = document.getElementById("wp-sjs-upload-json-file");
     const noticeElement = document.getElementById("wp-sjs-editor-notice");
     const emptyHint = document.getElementById("wp-sjs-empty-hint");
     const emptyHintUiBuilderButton = document.getElementById("wp-sjs-empty-ui-builder");
@@ -627,6 +629,7 @@
         insertImageButton.disabled = !hasMediaLibrary();
         // Get image URL is for the form JSON (Image questions); the Theme tab sets its image with Background image.
         mediaElement.hidden = activeTab !== "survey";
+        if (uploadJsonButton) uploadJsonButton.hidden = activeTab !== "survey";
         const theme = sources.theme.trim() ? parse(sources.theme) : { json: {} };
         backgroundImageButton.disabled = !editor || Boolean(theme.error) || !hasMediaLibrary();
         backgroundImageRemove.hidden = !(theme.json && theme.json.backgroundImage);
@@ -1341,17 +1344,52 @@
         if ((tab === activeTab && !locked) || !tabNames.includes(tab)) return;
         event.preventDefault();
         event.stopImmediatePropagation();
-        let message = sprintf(__("The pasted JSON is on the %s tab. Press Save to keep it.", "surveyjs"), findTab(tab).textContent.trim());
+        placeJson(tab, parsed.json, {
+            otherTab: (tabLabel) => sprintf(__("The pasted JSON is on the %s tab. Press Save to keep it.", "surveyjs"), tabLabel),
+            adaptiveHere: () => __("Adaptive is off and the pasted theme JSON is in the editor. Press Save to keep it.", "surveyjs"),
+            adaptiveOtherTab: (tabLabel) => sprintf(__("Adaptive is off and the pasted theme JSON is on the %s tab. Press Save to keep it.", "surveyjs"), tabLabel)
+        });
+    }
+
+    function placeJson(tab, json, messages) {
+        const tabLabel = findTab(tab).textContent.trim();
+        let message = tab === activeTab ? messages.here : messages.otherTab;
         if (tab === "theme" && themeModeCheckbox.checked) {
             themeModeCheckbox.checked = false;
             updateThemePreset();
             updateThemeJsonLock();
-            message = tab === activeTab
-                ? __("Adaptive is off and the pasted theme JSON is in the editor. Press Save to keep it.", "surveyjs")
-                : sprintf(__("Adaptive is off and the pasted theme JSON is on the %s tab. Press Save to keep it.", "surveyjs"), findTab(tab).textContent.trim());
+            message = tab === activeTab ? messages.adaptiveHere : messages.adaptiveOtherTab;
         }
-        applyExternalJson(tab === "survey" ? parsed.json : null, tab === "theme" ? parsed.json : null, message);
+        applyExternalJson(tab === "survey" ? json : null, tab === "theme" ? json : null, message(tabLabel));
         if (activeTab !== tab) switchTab(tab);
+    }
+
+    function chooseJsonFile() {
+        uploadJsonInput.click();
+    }
+
+    function uploadJsonFile() {
+        const file = uploadJsonInput.files[0];
+        uploadJsonInput.value = "";
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => applyJsonFile(file.name, String(reader.result));
+        reader.onerror = () => notify("error", sprintf(__("The file %s could not be read.", "surveyjs"), file.name));
+        reader.readAsText(file);
+    }
+
+    function applyJsonFile(fileName, text) {
+        const parsed = parse(text.trim());
+        if (!parsed.json) {
+            notify("error", sprintf(__("The file %1$s was not loaded: %2$s", "surveyjs"), fileName, parsed.error));
+            return;
+        }
+        const tab = isThemeJson(parsed.json) && tabNames.includes("theme") ? "theme" : "survey";
+        placeJson(tab, parsed.json, {
+            here: () => sprintf(__("The JSON from %s is in the editor. Press Save to keep it.", "surveyjs"), fileName),
+            otherTab: (tabLabel) => sprintf(__("The theme JSON from %1$s is on the %2$s tab. Press Save to keep it.", "surveyjs"), fileName, tabLabel),
+            adaptiveOtherTab: (tabLabel) => sprintf(__("Adaptive is off and the theme JSON from %1$s is on the %2$s tab. Press Save to keep it.", "surveyjs"), fileName, tabLabel)
+        });
     }
 
     function loadMonaco() {
@@ -1395,6 +1433,10 @@
     if (gdprCheckbox) gdprCheckbox.addEventListener("change", toggleGdprAgreement);
     saveButton.addEventListener("click", save);
     uiBuilderButton.addEventListener("click", openUiBuilder);
+    if (uploadJsonButton) {
+        uploadJsonButton.addEventListener("click", chooseJsonFile);
+        uploadJsonInput.addEventListener("change", uploadJsonFile);
+    }
     if (emptyHintUiBuilderButton) emptyHintUiBuilderButton.addEventListener("click", openUiBuilder);
     pickers.forEach((picker) => picker.addCheckbox.addEventListener("change", () => togglePickerQuestion(picker)));
     testEmailButton.addEventListener("click", sendTestEmail);

@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 class SurveyJS_Upsell {
 
-    const PATH = '/wordpress-addon';
+    const PATH = '/wordpress';
 
     public static function init() {
         add_action( 'surveyjs_admin_menu', array( __CLASS__, 'add_menu_item' ), 100, 2 );

@@ -353,6 +353,10 @@ class SurveyJS_Editor {
                     <div class="wp-sjs-editor__pane-header">
                         <?php SurveyJS_Upsell::render_editor_link(); ?>
                         <button type="button" class="button wp-sjs-editor__builder-button" id="wp-sjs-ui-builder"><span class="wp-sjs-editor__builder-title"><?php esc_html_e( 'Build on SurveyJS website', 'surveyjs' ); ?></span> <span class="wp-sjs-editor__builder-note"><?php esc_html_e( 'Use the form builder on surveyjs.io', 'surveyjs' ); ?></span><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'surveyjs' ); ?></span></button>
+                        <?php if ( $has_config ) : ?>
+                        <button type="button" class="button wp-sjs-editor__builder-button" id="wp-sjs-upload-json"><span class="wp-sjs-editor__builder-title"><?php esc_html_e( 'Upload form JSON', 'surveyjs' ); ?></span> <span class="wp-sjs-editor__builder-note"><?php esc_html_e( 'Load a SurveyJS form from a .json file', 'surveyjs' ); ?></span></button>
+                        <input type="file" id="wp-sjs-upload-json-file" accept=".json,application/json" hidden />
+                        <?php endif; ?>
                         <div class="wp-sjs-editor__ui-builder-status" id="wp-sjs-ui-builder-status" aria-live="polite"></div>
                     </div>
                     <div class="wp-sjs-editor__theme-mode" id="wp-sjs-theme-mode" hidden>

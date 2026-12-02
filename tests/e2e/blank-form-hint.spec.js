@@ -41,7 +41,7 @@ test.describe("hint in the editor of an empty form", () => {
     await expect(hint).toContainText("Build your form on the SurveyJS website, or install the free add-on to build forms, export PDFs, and analyze responses directly in WordPress.");
     await expect(hint.getByRole("button", { name: "Build on SurveyJS website" })).toBeVisible();
     const addon = hint.getByRole("link", { name: /Get the free add-on/ });
-    await expect(addon).toHaveAttribute("href", /\/wordpress-addon\?.*utm_medium=editor/);
+    await expect(addon).toHaveAttribute("href", /\/wordpress\?.*utm_medium=editor/);
     await expect(addon).toHaveAttribute("target", "_blank");
     await expect(hint.getByRole("link", { name: /Getting Started guide/ })).toHaveCount(0);
     await expect(preview).toBeHidden();

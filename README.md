@@ -4,7 +4,7 @@ SurveyJS Forms is a WordPress plugin for contact forms, surveys, quizzes and mul
 
 The plugin version is the version of the SurveyJS libraries it ships (currently 3.2.8).
 
-**SurveyJS Forms Add-on** is a free add-on downloaded from [surveyjs.io/wordpress-addon](https://surveyjs.io/wordpress-addon). It adds Survey Creator (the visual form designer), PDF export and analytics. Survey Creator moved from this plugin to the add-on in 3.2.8, because WordPress.org hosts only GPL-licensed code and Survey Creator is a commercial SurveyJS component.
+**SurveyJS Forms Add-on** is a free add-on downloaded from [surveyjs.io/wordpress](https://surveyjs.io/wordpress). It adds Survey Creator (the visual form designer), PDF export and analytics. Survey Creator moved from this plugin to the add-on in 3.2.8, because WordPress.org hosts only GPL-licensed code and Survey Creator is a commercial SurveyJS component.
 
 ## Features
 
@@ -180,7 +180,7 @@ composer require surveyjs/surveyjs-forms
 
 **SurveyJS Forms Add-on (optional)**
 
-Download the zip from [surveyjs.io/wordpress-addon](https://surveyjs.io/wordpress-addon) (also linked from the **Get the Free Add-on** menu item) and install it with Upload Plugin. The add-on requires SurveyJS Forms. On Multisite, network-activate the add-on.
+Download the zip from [surveyjs.io/wordpress](https://surveyjs.io/wordpress) (also linked from the **Get the Free Add-on** menu item) and install it with Upload Plugin. The add-on requires SurveyJS Forms. On Multisite, network-activate the add-on.
 
 **Protect uploaded files on Nginx**
 
@@ -223,7 +223,7 @@ SurveyJS Forms and SurveyJS Forms Add-on are always released together, with the 
 
   Nothing is turned off while the versions differ.
 - **Self-updating of the add-on is turned off** on WordPress VIP, when the add-on is installed with Composer (then `composer update surveyjs/surveyjs-forms-addon --with-dependencies` updates both plugins), when file changes are not allowed (`DISALLOW_FILE_MODS`), with `define( 'SURVEYJS_ADDON_DISABLE_UPDATES', true );` or with the filter `surveyjs_addon_self_update` returning `false`. Then the add-on never downloads anything, the notice has no add-on update button, and both plugins are updated in your code repository.
-- The add-on has the header `Update URI: https://surveyjs.io/wordpress-addon`, so WordPress.org never offers another plugin with the slug `surveyjs-forms-addon` as its update.
+- The add-on has the header `Update URI: https://surveyjs.io/wordpress`, so WordPress.org never offers another plugin with the slug `surveyjs-forms-addon` as its update.
 
 **Release order:** first upload the add-on zip to `https://cdn.surveyjs.io/wordpress/surveyjs-forms-addon.zip` (fixed URL, always the latest add-on, one top folder `surveyjs-forms-addon/`), then publish SurveyJS Forms to WordPress.org. Implementation details: `includes/updater.php` and the "Updates" section of DEVELOPMENT.md in the add-on repository.
 
@@ -386,7 +386,7 @@ SurveyJS Forms is free software, licensed under the [GNU General Public License,
 
 The plugin includes the MIT-licensed SurveyJS Form Library, which renders the forms, and other open-source libraries (markdown-it, Monaco Editor). Each keeps its own GPL-compatible license; see the list in [LICENSE.md](LICENSE.md).
 
-Survey Creator (the visual form builder), PDF Generator and Dashboard are commercial SurveyJS libraries and are not part of this plugin. The free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress-addon) adds them to WordPress under its own license. To use these libraries in your own applications outside WordPress, you need a [SurveyJS developer license](https://surveyjs.io/licensing).
+Survey Creator (the visual form builder), PDF Generator and Dashboard are commercial SurveyJS libraries and are not part of this plugin. The free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress) adds them to WordPress under its own license. To use these libraries in your own applications outside WordPress, you need a [SurveyJS developer license](https://surveyjs.io/licensing).
 
 ## Release Notes
 

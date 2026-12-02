@@ -538,6 +538,10 @@ html:has(.wp-sjs-embed[open]) {
     text-align: center;
 }
 
+.wp-core-ui .button.wp-sjs-editor__builder-button[hidden] {
+    display: none;
+}
+
 .wp-sjs-editor__builder-title {
     font-size: 14px;
     font-weight: 600;

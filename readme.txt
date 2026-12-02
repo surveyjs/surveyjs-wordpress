@@ -47,7 +47,7 @@ SurveyJS Forms builds contact forms, surveys, quizzes and multi-page forms of an
 * The Adaptive theme matches your site's colors and fonts. Predefined themes include dark and high-contrast modes.
 
 = Visual form designer: free SurveyJS Forms Add-on =
-Survey Creator, the drag-and-drop form designer, has moved to the free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress-addon). The add-on also adds PDF export, charts and a dashboard. Without it, edit forms in the built-in JSON editor or in the free online SurveyJS UI Builder.
+Survey Creator, the drag-and-drop form designer, has moved to the free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress). The add-on also adds PDF export, charts and a dashboard. Without it, edit forms in the built-in JSON editor or in the free online SurveyJS UI Builder.
 
 == External services ==
 
@@ -55,7 +55,7 @@ Nothing is sent until you turn a service on or click its button. Form answers ar
 
 * **SurveyJS UI Builder** (surveyjs.io): when you click **Open in free UI Builder**, the form JSON, theme, form ID and name and your Privacy Policy address are sent to the online editor.
 * **SurveyJS documentation search** (mcp.surveyjs.io): when an AI app connected through MCP searches the docs, only the search words are sent.
-* **SurveyJS Forms Add-on page** (surveyjs.io/wordpress-addon): add-on links carry your admin URL and where you clicked.
+* **SurveyJS Forms Add-on page** (surveyjs.io/wordpress): add-on links carry your admin URL and where you clicked.
 * SurveyJS services are provided by Devsoft Baltic OÜ: [Terms](https://surveyjs.io/terms-use), [Privacy](https://surveyjs.io/privacy-policy).
 * **AI apps (MCP)** and **your AI provider** (AI chat): receive the forms and settings the AI reads, and in the chat your messages and attached files; entries only if you allow it. Their own terms apply: [Anthropic](https://www.anthropic.com/legal/privacy), [OpenAI](https://openai.com/policies/privacy-policy/), [Google](https://policies.google.com/privacy).
 * **Voice input** in the AI chat uses your browser's speech recognition, which may send the audio to the browser maker: [Google](https://policies.google.com/privacy), [Microsoft](https://privacy.microsoft.com/privacystatement), [Apple](https://www.apple.com/legal/privacy/).
@@ -74,7 +74,7 @@ Nothing is sent until you turn a service on or click its button. Form answers ar
 == Frequently Asked Questions ==
 
 = Where is the visual form designer? =
-Survey Creator has moved to the free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress-addon). Your forms and entries are not affected.
+Survey Creator has moved to the free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress). Your forms and entries are not affected.
 
 = Does the AI chat cost money? =
 Your AI provider bills each request to your API key, usually a few cents per chat. The MCP connection uses the AI app you already have.
@@ -109,4 +109,4 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 == Upgrade Notice ==
 
 = 3.2.8 =
-Survey Creator, the visual form designer, has moved to the free SurveyJS Forms Add-on (surveyjs.io/wordpress-addon). Your forms and entries are not affected. Without the add-on, edit forms in the new JSON editor or in the free online UI Builder.
+Survey Creator, the visual form designer, has moved to the free SurveyJS Forms Add-on (surveyjs.io/wordpress). Your forms and entries are not affected. Without the add-on, edit forms in the new JSON editor or in the free online UI Builder.
