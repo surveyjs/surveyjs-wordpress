@@ -1,0 +1,21 @@
+{
+  "name": "surveyjs-forms-zapier",
+  "version": "1.0.0",
+  "description": "Zapier integration for SurveyJS Forms, the WordPress form builder plugin.",
+  "main": "index.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "jest --testTimeout 10000"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "jest": "30.5.2",
+    "nock": "14.0.17"
+  }
+}

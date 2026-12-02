@@ -19,6 +19,7 @@ class SurveyJS_Delivery_Queue {
     const HANDLERS = array(
         'webhook'     => 'SurveyJS_Webhooks',
         'integration' => 'SurveyJS_Integrations',
+        'zapier'      => 'SurveyJS_Zapier',
     );
 
     public static function init() {

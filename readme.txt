@@ -26,6 +26,7 @@ SurveyJS Forms builds contact forms, surveys, quizzes and multi-page forms of an
 = Integrations =
 * **Slack**: post each entry to a channel.
 * **Mailchimp**: add contacts to an audience, with double opt-in and a consent check.
+* **Zapier**: start a Zap with each new entry through the SurveyJS Forms app in Zapier, signed in with an API key of your site.
 * **Webhooks**: send entries to Zapier, Make, n8n or any URL, with conditions, custom headers and automatic retries.
 
 = Entries and restrictions =
@@ -62,6 +63,7 @@ Nothing is sent until you turn a service on or click its button. Form answers ar
 * **Akismet**: the respondent's IP address, user agent, name, email, website and text answers. [Terms](https://akismet.com/tos/), [Privacy](https://automattic.com/privacy/).
 * **Webhooks**: each matching entry, with all answers and file links, goes to the URL you enter; that service's terms apply.
 * **Slack** and **Mailchimp**: the answers you map go to the channel or audience you set. Slack: [Terms](https://slack.com/terms-of-service), [Privacy](https://slack.com/trust/privacy/privacy-policy). Mailchimp: [Terms](https://mailchimp.com/legal/terms/), [Privacy](https://www.intuit.com/privacy/statement/).
+* **Zapier** (hooks.zapier.com): only after you create an API key and turn on a Zap for a form, each entry of that form, with all answers and file links, goes to that Zap. [Terms](https://zapier.com/legal), [Privacy](https://zapier.com/privacy).
 
 == Installation ==
 

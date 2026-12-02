@@ -18,3 +18,4 @@
 /playwright.config.js export-ignore
 /scripts export-ignore
 /tests export-ignore
+/zapier-app export-ignore

@@ -274,6 +274,7 @@ class SurveyJS_Connections {
             foreach ( SurveyJS_Integrations::services() as $service ) {
                 self::render_service( $service );
             }
+            SurveyJS_Zapier::render_card();
             ?>
         </div>
         <?php

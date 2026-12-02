@@ -127,7 +127,7 @@ class SurveyJS_Editor {
         <?php
     }
 
-    private static function render_integrations_panel( $initial_tab ) {
+    private static function render_integrations_panel( $initial_tab, $survey ) {
         $services = SurveyJS_Integrations::services();
         ?>
         <div class="wp-sjs-editor__settings" data-panel="<?php echo esc_attr( SurveyJS_Integrations::TAB ); ?>"<?php self::hidden_unless( SurveyJS_Integrations::TAB, $initial_tab ); ?>>
@@ -150,6 +150,7 @@ class SurveyJS_Editor {
                 </p>
             <?php endif; ?>
             <?php SurveyJS_Integrations::render_templates(); ?>
+            <?php SurveyJS_Zapier::render_editor_section( $survey ); ?>
 
             <input type="hidden" data-setting="webhooks" data-setting-type="json" id="wp-sjs-webhooks-value" />
             <h2 class="title wp-sjs-integrations__webhooks"><?php esc_html_e( 'Webhooks', 'surveyjs' ); ?></h2>
@@ -804,7 +805,7 @@ class SurveyJS_Editor {
                     <?php do_action( 'surveyjs_editor_email_rows', 'end', $survey ); ?>
                 </div>
                 <?php
-                self::render_integrations_panel( $initial_tab );
+                self::render_integrations_panel( $initial_tab, $survey );
                 self::render_item_templates();
                 ?>
                 <?php do_action( 'surveyjs_render_editor', $survey, $initial_tab ); ?>

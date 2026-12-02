@@ -783,7 +783,8 @@ body.wp-core-ui .monaco-editor :where(.button, .monaco-custom-toggle, input):foc
     align-items: center;
 }
 
-.wp-sjs-integrations__webhooks {
+.wp-sjs-integrations__webhooks,
+.wp-sjs-editor .wp-sjs-editor__settings > input[type="hidden"] + h2.wp-sjs-integrations__webhooks {
     margin-top: 32px;
 }
 
