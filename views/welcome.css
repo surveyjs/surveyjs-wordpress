@@ -165,6 +165,18 @@
     gap: 8px;
 }
 
+/* Elementor's admin CSS colors every .button .dashicons in the theme color on WP 7; the icon keeps the button's text color. */
+.wp-core-ui .wp-sjs-checklist a.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wp-core-ui .wp-sjs-checklist a.button .dashicons {
+    color: inherit;
+    line-height: 1;
+}
+
 /* The add-on step: two numbered things to do, each with its own button. Numbers in the secondary text color. */
 .wp-sjs-checklist__substeps {
     margin: 12px 0 0 20px;
