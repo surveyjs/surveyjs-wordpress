@@ -966,7 +966,7 @@
     }
 
     function hasMediaLibrary() {
-        return Boolean(window.wp && window.wp.media);
+        return Boolean(window.wp?.media?.view?.MediaFrame);
     }
 
     function chooseImages(button, multiple, onSelect) {
@@ -1392,6 +1392,33 @@
         });
     }
 
+    // Monaco's AMD loader adds a global `define` with `define.amd`. A UMD script (underscore, Backbone, jQuery UI) that
+    // runs after it registers itself as an AMD module instead of setting its global, and the media library breaks; when
+    // that happens depends on the order scripts arrive in (on WordPress.com it does). `define.amd` stays visible only to
+    // the scripts in Monaco's own folder, so other scripts set their globals whenever they run. editor.main.js replaces
+    // `define` with its own function, and loader.js declares it with `var` (which can't be redefined later), so the
+    // global is watched from before loader.js runs and every function assigned to it gets the same `amd`.
+    function hideAmdFromOtherScripts(monacoBase) {
+        if ("define" in window) return;
+        const fromMonaco = () => (document.currentScript?.src || "").startsWith(monacoBase);
+        const guard = (define) => {
+            if (typeof define !== "function") return define;
+            let amd = define.amd;
+            Object.defineProperty(define, "amd", {
+                configurable: true,
+                get: () => fromMonaco() ? amd : undefined,
+                set: (value) => { amd = value; }
+            });
+            return define;
+        };
+        let current;
+        Object.defineProperty(window, "define", {
+            configurable: true,
+            get: () => current,
+            set: (value) => { current = guard(value); }
+        });
+    }
+
     function loadMonaco() {
         return new Promise((resolve) => {
             const base = config.monacoUrl;
@@ -1403,9 +1430,10 @@
                     { type: "text/javascript" }
                 ))
             };
-            // The AMD loader defines a global `define`, which makes UMD scripts loaded after it skip their globals, so it is added last.
+            window.MonacoEnvironment.globalAPI = true;
             const script = document.createElement("script");
             script.src = base + "vs/loader.js?" + args;
+            hideAmdFromOtherScripts(new URL(base, window.location.href).href);
             script.onload = () => {
                 window.require.config({ paths: { vs: base + "vs" }, urlArgs: args });
                 window.require(["vs/editor/editor.main"], () => resolve(window.monaco));
@@ -1832,6 +1860,8 @@
     renderPreview();
     renderFieldTags();
     updateState();
+    // The media library's scripts may run after this one; the image buttons are enabled once they have.
+    if (document.readyState !== "complete") window.addEventListener("load", updateState, { once: true });
     const tabNames = Array.from(tabs, (tab) => tab.dataset.tab);
     const queryTab = new URLSearchParams(window.location.search).get("tab");
     const requestedTab = queryTab === "webhooks" ? "integrations" : queryTab;

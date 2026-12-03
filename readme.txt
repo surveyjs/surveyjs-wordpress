@@ -3,7 +3,7 @@ Contributors: devsoftbaltic
 Tags: contact form, survey, quiz, forms, ai
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 3.2.8
+Stable tag: 3.0.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -116,7 +116,7 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 
 == Changelog ==
 
-= 3.2.8 =
+= 3.0.0 =
 Rebuilt on SurveyJS Form Library 3.2.8.
 
 * Survey Creator, the drag & drop designer, has moved to the free SurveyJS Forms Add-on.
@@ -131,5 +131,5 @@ Rebuilt on SurveyJS Form Library 3.2.8.
 
 == Upgrade Notice ==
 
-= 3.2.8 =
+= 3.0.0 =
 Survey Creator has moved to the free SurveyJS Forms Add-on (surveyjs.io/wordpress). Your forms and entries are not affected. New: create forms with AI, email notifications, templates, integrations and spam protection.
