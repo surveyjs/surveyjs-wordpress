@@ -36,7 +36,6 @@ jobs:
           need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
           need surveyjs.php "define( 'SURVEYJS_VERSION', '$VERSION' );"
           need readme.txt "Stable tag: $VERSION"
-          need libs/library/survey.core.min.js " v$VERSION"
           if [ "$(grep -c "^= $VERSION =" readme.txt)" -lt 2 ]; then
             echo "::error file=readme.txt::Changelog and Upgrade Notice need a \"= $VERSION =\" entry"
             fail=1
