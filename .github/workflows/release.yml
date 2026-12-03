@@ -6,10 +6,6 @@ on:
       version:
         description: Version to release, x.y.z (the tag is created after the checks)
         required: true
-      publish:
-        description: Publish the GitHub release (creates the tag, Packagist picks it up) and deploy to wordpress.org; each step waits for approval
-        type: boolean
-        default: false
 
 concurrency:
   group: release-${{ github.repository }}
@@ -132,12 +128,13 @@ jobs:
     uses: ./.github/workflows/github-release.yml
     with:
       version: ${{ inputs.version }}
-      publish: ${{ inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true' }}
+      # Dry run until the test release runs pass: then set publish and the two `if:` below to true.
+      publish: false
 
   wordpress-org:
     name: Deploy to wordpress.org SVN
     needs: github-release
-    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -163,7 +160,7 @@ jobs:
   packagist:
     name: Packagist
     needs: github-release
-    if: inputs.publish && vars.RELEASE_PUBLISH_ENABLED == 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: packagist
