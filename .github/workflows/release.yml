@@ -2,10 +2,6 @@ name: Release
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: Version to release, x.y.z (the tag is created after the checks)
-        required: true
 
 concurrency:
   group: release-${{ github.repository }}
@@ -14,23 +10,27 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  VERSION: ${{ inputs.version }}
-
 jobs:
   verify:
     name: Release fields
     if: github.repository == 'surveyjs/surveyjs-wordpress'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      version: ${{ steps.check.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: |
+      - id: check
+        run: |
+          VERSION="$(sed -n "s/.*'SURVEYJS_VERSION', '\([^']*\)'.*/\1/p" surveyjs.php)"
+          [ -n "$VERSION" ] || { echo "::error file=surveyjs.php::SURVEYJS_VERSION not found"; exit 1; }
+          echo "::notice::Releasing SurveyJS Forms $VERSION (SURVEYJS_VERSION in surveyjs.php)"
+          echo "Version: **$VERSION**" >> "$GITHUB_STEP_SUMMARY"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           fail=0
           need() { grep -qF -- "$2" "$1" || { echo "::error file=$1::\"$2\" not found"; fail=1; }; }
-          need surveyjs.php "define( 'SURVEYJS_VERSION', '$VERSION' );"
           need readme.txt "Stable tag: $VERSION"
           if [ "$(grep -c "^= $VERSION =" readme.txt)" -lt 2 ]; then
             echo "::error file=readme.txt::Changelog and Upgrade Notice need a \"= $VERSION =\" entry"
@@ -43,7 +43,7 @@ jobs:
     needs: verify
     uses: ./.github/workflows/ci.yml
     with:
-      release-version: ${{ inputs.version }}
+      release-version: ${{ needs.verify.outputs.version }}
 
   upgrade:
     name: E2E upgrade from ${{ vars.UPGRADE_FROM_VERSION || '2.5.7' }}
@@ -98,9 +98,11 @@ jobs:
 
   svn-dry-run:
     name: wordpress.org SVN (dry run)
-    needs: [ci, upgrade]
+    needs: [verify, ci, upgrade]
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -121,22 +123,24 @@ jobs:
           HOME: ${{ runner.temp }}
 
   github-release:
-    name: GitHub Release
-    needs: svn-dry-run
+    name: GitHub Release ${{ needs.verify.outputs.version }}
+    needs: [verify, svn-dry-run]
     permissions:
       contents: write
     uses: ./.github/workflows/github-release.yml
     with:
-      version: ${{ inputs.version }}
+      version: ${{ needs.verify.outputs.version }}
       # Dry run until the test release runs pass: then set publish and the two `if:` below to true.
       publish: false
 
   wordpress-org:
-    name: Deploy to wordpress.org SVN
-    needs: github-release
+    name: Deploy ${{ needs.verify.outputs.version }} to wordpress.org SVN
+    needs: [verify, github-release]
     if: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
     environment:
       name: wordpress-org
       url: https://wordpress.org/plugins/surveyjs/
@@ -158,11 +162,13 @@ jobs:
           HOME: ${{ runner.temp }}
 
   packagist:
-    name: Packagist
-    needs: github-release
+    name: Packagist ${{ needs.verify.outputs.version }}
+    needs: [verify, github-release]
     if: false
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
     environment: packagist
     steps:
       - env:

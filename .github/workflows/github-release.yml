@@ -49,7 +49,7 @@ jobs:
           echo "Draft: $(gh release view "$VERSION" --json url --jq .url)" >> "$GITHUB_STEP_SUMMARY"
 
   publish:
-    name: Publish release and tag
+    name: Publish release and tag ${{ inputs.version }}
     needs: draft
     if: inputs.publish
     runs-on: ubuntu-latest
