@@ -11,6 +11,7 @@ const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { test, expect } = require("@playwright/test");
+const { openEntry } = require("./helpers");
 
 const WP_CONTAINER = process.env.WP_CONTAINER;
 const REPO = path.join(__dirname, "../..");
@@ -229,6 +230,15 @@ async function expectEntry(page, formId, text) {
   await expect(page.locator("#the-list tr", { hasText: text })).toHaveCount(1);
 }
 
+// File names are not in the Results rows, only in the entry panel.
+async function expectEntryWithFile(page, formId, fileName) {
+  const entry = entriesOf(fixture("state"), formId).find(e => e.json.includes(fileName));
+  expect(entry, `entry with ${fileName}`).toBeTruthy();
+  await page.goto(`/wp-admin/admin.php?page=surveyjs_results&id=${formId}`);
+  const shown = await openEntry(page, page.locator(`#the-list tr[data-entry-id="${entry.id}"]`));
+  await expect(shown).toContainText(fileName);
+}
+
 test.describe.serial("upgrade from the pre-3 plugin", () => {
   test.skip(process.env.UPGRADE_E2E !== "1" || !WP_CONTAINER, "Set UPGRADE_E2E=1 and WP_CONTAINER to a throwaway WordPress container");
   test.setTimeout(600000);
@@ -362,10 +372,10 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
       await expect(page.locator("#the-list tr", { hasText: "Bob O'Brien" })).toHaveCount(1);
 
       await page.goto(`/wp-admin/admin.php?page=surveyjs_results&id=${upload.id}`);
-      const row = page.locator("#the-list tr").first();
-      await expect(row).toContainText("uploaded.txt");
-      await expect(row).toContainText("inline.txt");
-      const download = await page.request.get(await row.locator("a", { hasText: "uploaded.txt" }).getAttribute("href"));
+      const entry = page.locator("#wp-sjs-entry-panel");
+      await expect(entry).toContainText("uploaded.txt");
+      await expect(entry).toContainText("inline.txt");
+      const download = await page.request.get(await entry.locator("a", { hasText: "uploaded.txt" }).getAttribute("href"));
       expect(download.ok()).toBe(true);
       expect(await download.text()).toBe("E2E uploaded by 2.5.x");
     });
@@ -455,7 +465,7 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
       site.logOffset = fixture("log").size;
       await installPlugin(currentPlugin());
       await page.goto(FORMS_URL);
-      await expectEntry(page, site.uploadPost, "second.txt");
+      await expectEntryWithFile(page, site.uploadPost, "second.txt");
     });
 
     await test.step("log no PHP notices from the plugin", async () => {
