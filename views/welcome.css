@@ -205,14 +205,6 @@
     margin: 0 0 8px;
 }
 
-/* "Visual editing has moved…" card (upgrade_notice.php): the button and the Dismiss link, 16px apart. */
-.wp-sjs-upgrade-card .wp-sjs-upgrade__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-}
-
 /* Cards on the Support page: 24px inside at the top and the bottom, as wide as the card's side padding.
    Top: 16px card padding + 8px heading margin (core gives h2 a 1em margin, which made it 33px).
    Bottom: 24px card padding, and the last block's own margin dropped (it made 30px, or 17px under a list). */

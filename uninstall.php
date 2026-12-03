@@ -34,7 +34,6 @@ function surveyjs_uninstall_site() {
     ) );
     wp_cache_delete( 'alloptions', 'options' );
     wp_cache_delete( 'notoptions', 'options' );
-    delete_metadata( 'user', 0, 'surveyjs_upgrade_notice_dismissed', '', true );
 }
 
 // The plugin is not loaded during uninstall, so the storage classes are included here; a custom storage from
