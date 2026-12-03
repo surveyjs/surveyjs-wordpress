@@ -335,8 +335,8 @@ test.describe.serial("upgrade from the pre-3 plugin", () => {
     await test.step("keep the license key, also after saving the new Settings page", async () => {
       expect(state.options.settings).toMatchObject({ license_key: LICENSE_KEY });
       await page.goto(SETTINGS_URL);
-      await page.getByRole("button", { name: "Save Changes" }).click();
-      await expect(page.getByText("Successfully updated!")).toBeVisible();
+      await page.getByLabel("Count form views to show conversion rates").uncheck();
+      await expect(page.locator(".wp-sjs-snackbar.is-success")).toContainText("Settings saved.");
       expect(fixture("state").options.settings).toMatchObject({ license_key: LICENSE_KEY });
     });
 
