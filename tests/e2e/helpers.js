@@ -39,6 +39,7 @@ async function saveSurvey(page) {
 }
 
 async function renameSurvey(page, name) {
+  await expect(page.locator(".monaco-editor")).toBeVisible();
   if (!(await page.getByLabel("Form name", { exact: true }).isVisible())) await page.locator("#wp-sjs-name-edit").click();
   await page.getByLabel("Form name", { exact: true }).fill(name);
   const saved = page.waitForResponse(r => r.url().includes("action=SurveyJS_SaveSurvey"));
