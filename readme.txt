@@ -105,13 +105,13 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 
 == Screenshots ==
 
-1. All Forms with entry counts.
-2. Add New Form: templates by category with a live preview.
-3. Form editor with the JSON editor and a live preview.
-4. Theme tab: Adaptive theme, predefined themes and AI themes.
-5. Email notification settings.
-6. Entries table with a column per question.
-7. A form on a page.
+1. Form editor: form JSON and a live preview.
+2. AI assistant in the form editor: changes arrive as a draft to review.
+3. Theme tab: predefined themes, Adaptive theme, Match your site with AI.
+4. Restrictions: entry limits, entries per person, schedule and login required.
+5. Integrations: send each entry to Slack, with tags and conditions.
+6. Add New Form: templates by category, Create with AI and your own templates.
+7. AI Client settings: connect your AI provider.
 
 == Changelog ==
 
