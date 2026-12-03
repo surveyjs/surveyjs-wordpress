@@ -112,6 +112,7 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 5. Integrations: send each entry to Slack, with tags and conditions.
 6. Add New Form: templates by category, Create with AI and your own templates.
 7. AI Client settings: connect your AI provider.
+8. Free SurveyJS Forms Add-on: Survey Creator, the drag & drop form builder.
 
 == Changelog ==
 
