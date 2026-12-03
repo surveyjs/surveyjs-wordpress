@@ -9,6 +9,6 @@
     "build:isolated-css": "node scripts/isolate-css.js"
   },
   "devDependencies": {
-    "@playwright/test": "1.48.2"
+    "@playwright/test": "1.65.2"
   }
 }
