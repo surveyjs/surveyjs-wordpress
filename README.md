@@ -1,38 +1,42 @@
-# SurveyJS Forms - Contact Forms, Survey & Form Builder & More
+# SurveyJS Forms &mdash; Contact Forms, Surveys & Quizzes
 
 SurveyJS Forms is a WordPress plugin for contact forms, surveys, quizzes and multi-page forms. Forms run on the open-source [SurveyJS Form Library](https://surveyjs.io/form-library) and are added to pages with a block or a shortcode. Entries, emails and uploaded files stay on your site.
 
-The plugin version is the version of the SurveyJS libraries it ships (currently 3.2.8).
+The plugin has its own version number, separate from the SurveyJS libraries it ships (currently SurveyJS Form Library 3.2.8 in `libs/library/`).
 
-**SurveyJS Forms Add-on** is a free add-on downloaded from [surveyjs.io/wordpress](https://surveyjs.io/wordpress). It adds Survey Creator (the visual form designer), PDF export and analytics. Survey Creator moved from this plugin to the add-on in 3.2.8, because WordPress.org hosts only GPL-licensed code and Survey Creator is a commercial SurveyJS component.
+**SurveyJS Forms Add-on** is a free add-on downloaded from [surveyjs.io/wordpress](https://surveyjs.io/wordpress). It adds Survey Creator (the visual form designer), PDF export and analytics. Survey Creator moved from this plugin to the add-on in the first release after 2.5.7, because WordPress.org hosts only GPL-compatible code and Survey Creator is a commercial SurveyJS component.
 
 ## Features
 
 ### Forms and the form editor
 
-- **SurveyJS Forms** menu: All Forms (search, sorting, bulk delete; row actions Edit, Preview, Entries, Duplicate, Save as Template, Delete), Add New Form, Entries, Settings, Support.
-- **Form templates**: Add New Form starts from a blank form, a built-in template or your own template, with categories, search and a live preview. Templates come from [surveyjs/templates](https://github.com/surveyjs/templates) and ship with the plugin; nothing is downloaded. **Save as Template** saves any form as your own template (My Templates).
-- **Form editor** tabs: Config (form JSON), Theme, Email, Integrations (integrations and webhooks), Entries, Restrictions. JSON is edited in a code editor (Monaco) with validation hints, a Format button and a live preview. Images from the Media Library can be inserted or set as the form logo.
-- **Open in free UI Builder**: edit the form in the free online visual builder on surveyjs.io; on save, the JSON comes back to the editor and the editor confirms it to the UI Builder. If the popup is blocked, the connection is cut or the UI Builder does not respond in 15 s, the editor says so and offers to copy and paste the JSON manually. Optional, the plugin works fully without it.
-- **Themes**: the default **Adaptive** theme takes the colors, fonts, buttons and fields of your WordPress theme. **AI themes**: copy a prompt with your site's styles into your own AI assistant and paste back a SurveyJS theme; the plugin keeps only valid tokens and warns about low text contrast. The plugin never sends anything to an AI service. [Predefined SurveyJS themes](https://surveyjs.io/form-library/documentation/manage-default-themes-and-styles#add-surveyjs-themes-to-your-application) are also available.
+- **SurveyJS Forms** menu: All Forms (search, sorting, Import; row actions Edit, Preview, Entries, Duplicate, Save as Template, Trash), Add New Form, Entries, Settings, Support.
+- **Trash**: a trashed form keeps its entries and can be restored (Undo right after deleting, or Restore in the Trash view); Delete Permanently removes it with its entries. WordPress empties the Trash after 30 days by default.
+- **Form views and conversion** (Settings > General > Form views, on by default): All Forms shows Views and Conversion (submissions / views) per form. A view is counted once per page load when the form is visible on screen; logged-in users who can edit posts and bots are not counted, and only daily totals per form are stored (no cookies, IP addresses or user agents).
+- **WordPress Dashboard widget** "SurveyJS Forms" (administrators): entries and unread entries per form for the last 7 days, the last 30 days or all time, with links to All Forms and Add New Form.
+- **Form templates**: Add New Form starts from a blank form, **Create with AI** (see AI chat below), one of 98 built-in templates in 22 categories or your own template, with search and a live preview. Templates come from [surveyjs/templates](https://github.com/surveyjs/templates) and ship with the plugin; nothing is downloaded. **Save as Template** saves any form as your own template (My Templates).
+- **Form editor** tabs: Config (form JSON), Theme, Email, Integrations (integrations and webhooks), Entries, Restrictions, Spam Protection, Advanced (Save & Resume, Markdown); the add-on adds PDF. JSON is edited in a code editor (Monaco) with validation hints, a Format button, a static analysis panel and a live preview. **Upload form JSON** loads a SurveyJS form from a .json file. Images from the Media Library can be inserted (Get image URL) or set as the form logo. The header has AI assistant, Full preview, Embed and Save as Template.
+- **Build on SurveyJS website** ("Use the form builder on surveyjs.io"): edit the form in the free online UI Builder on surveyjs.io; on save, the JSON comes back to the editor and the editor confirms it to the UI Builder. If the popup is blocked, the connection is cut or the UI Builder does not respond in 15 s, the editor says so and offers to copy and paste the JSON manually. Optional, the plugin works fully without it.
+- **Themes**: the default **Adaptive** theme takes the colors, fonts, buttons and fields of your WordPress theme. **Match your site with AI**: copy a prompt with your site's styles into your own AI chat and paste back a SurveyJS theme; the plugin keeps only valid tokens and warns about low text contrast. The plugin never sends anything to an AI service. [Predefined SurveyJS themes](https://surveyjs.io/form-library/documentation/manage-default-themes-and-styles#add-surveyjs-themes-to-your-application) (Default, Borderless, Flat, Plain, Soft, Monochrome, Contrast and Three Dimensional, each light or dark, with or without panels), a transparent background and a background image are also available.
 - **Per-form options**: Markdown in form texts, Save & Resume (visitors continue in the same browser, logged-in users on any device), GDPR agreement checkbox, CAPTCHA.
 - **URL parameters and the logged-in user in expressions**: default values, conditions and calculations can use `{urlParams.<name>}` (a parameter from the page URL, e.g. `{urlParams.utm_source}` for `?utm_source=ads`) and `{wpUser.<property>}` (the logged-in user: `id`, `login`, `email`, `url`, `display_name`, `first_name`, `last_name`, `full_name`, `nickname`; empty for guests). Write `{#urlParams.zip}` to keep a value such as `01234` as text. Only the user properties the form uses are added to the page.
-- **Adding a form to a page**: the **SurveyJS** block, or the shortcode `[surveyjs id="1"]` (the old `[Survey id="1"]` still works).
-- **Importers** for forms (and entries, where available) from WPForms, Contact Form 7, Ninja Forms, Fluent Forms and Gravity Forms. A Gravity Forms export file (.json) can be imported without Gravity Forms installed.
+- **Adding a form to a page**: the **SurveyJS Forms** block (choose the form from a dropdown; supports Wide and Full width), or the shortcode `[surveyjs id="1"]` (the old `[Survey id="1"]` still works).
+- **Import** (All Forms > Import): forms from WPForms, Contact Form 7, Ninja Forms, Fluent Forms and Gravity Forms, and their entries where the source plugin stores them (not Contact Form 7). Importing again updates the forms and entries imported before, without duplicates. A Gravity Forms export file (.json) can be imported without Gravity Forms installed. SurveyJS JSON forms are imported in bulk from .json files, a .zip or pasted text.
 
-### AI assistants (MCP)
+### AI: chat and MCP
 
-- **Edit forms by chat** from Claude Code, Claude Desktop, Cursor, VS Code or any MCP client: SurveyJS Forms > Settings > AI MCP. Off by default; needs WordPress 6.9+ (Abilities API) and the free [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin, which the tab installs and activates in one click (or explains how to add it when plugins are installed from code).
+- **Edit forms from your own AI app** (Claude Desktop, Claude Code, Cursor, Codex, GitHub Copilot in VS Code or another MCP client that signs in with an Application Password; claude.ai and ChatGPT on the web need OAuth, which WordPress doesn't support yet): SurveyJS Forms > Settings > AI MCP. Off by default; needs WordPress 6.9+ (Abilities API) and the free [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin, which the tab installs and activates in one click (or explains how to add it when plugins are installed from code).
 - **Read-only by default:** write tools refuse until "Enable MCP write access" is on (option `surveyjs_ai_write`). Connecting: the AI MCP tab gives a connection file and a setup prompt per assistant (Claude Code, Codex, Cursor, VS Code) and lists each connection's last activity.
-- **AI chat** (SurveyJS Forms > Settings > AI Client; WordPress 7.0+ AI Client, the site owner's provider key in Settings > Connectors): `ai/chat.php`, `ai/chat.js`. Same abilities, own tool loop through `WP_AI_Client_Ability_Function_Resolver`, changes go to the form's AI draft, per-reply Undo, per-user history in post meta `_sjs_ai_chat_<user_id>`. The AI Client tab checks the steps (provider connected in Connectors, function calling, Google provider 1.2.1+).
-- **Configuration only:** list forms, read and change form JSON, theme and settings, create forms, read the plugin's site settings, search the SurveyJS docs. No access to entries, nothing can be deleted.
+- **AI chat** (AI assistant button on every SurveyJS Forms screen and in the form editor; Create with AI on Add New Form; set up on SurveyJS Forms > Settings > AI Client; WordPress 7.0+ AI Client, the site owner's API key for Anthropic, OpenAI or Google in Settings > Connectors, billed by the provider): `ai/chat.php`, `ai/chat.js`. Model picker; attach images, PDF or audio when the model reads them (for example a photo or scan of a paper form, which the AI recreates as a form); dictation in browsers with speech recognition; **Search the web** when the provider supports it. On by default once a provider is connected; turn it off on the AI Client tab. Same abilities, own tool loop through `WP_AI_Client_Ability_Function_Resolver`, changes go to the form's AI draft, per-reply Undo, per-user history in post meta `_sjs_ai_chat_<user_id>`. The AI Client tab checks the steps (provider connected in Connectors, function calling, Google provider 1.2.1+).
+- **What the AI can do:** list forms, read and change form JSON, theme and settings, create forms (also from templates), read the plugin's site settings, search the SurveyJS docs. Nothing can be deleted.
+- **Entries are off by default:** "Allow AI apps to read entries" (AI MCP tab, option `surveyjs_ai_mcp_entries`) and "Allow the AI chat to read entries" (AI Client tab, option `surveyjs_ai_chat_entries`) turn on the read-only tools `surveyjs/count-entries`, `list-entries`, `get-entry` and `summarize-entries`. Uploaded files, signatures and passwords are never included. Entries are treated as data, never instructions: after the chat reads entries in a turn, it can't change forms or settings until the next message.
 - **Secrets:** ability results go through `SurveyJS_AI_Abilities::redact()`: exact values of the site's secrets (CAPTCHA secret key, connector API keys, SMTP passwords, filter `surveyjs_ai_secret_values`) of every form's webhook header values and of the keys of every integration connection (a Slack URL whole, without `https://` and its token alone; a Mailchimp key with and without the data center) become `[hidden]`; webhook header values are also always shown as `[hidden]` in form settings. A write that contains `[hidden]` is refused, except a webhook header value that the AI sends back unchanged for a webhook with the same `id` and URL: it keeps the stored value. A webhook whose URL the AI changes keeps no header values; a list with a repeated `id` is refused.
 - **Drafts:** every AI write goes to a draft (post meta `_sjs_ai_draft`); the live form changes only when a person clicks Save in the form editor. The editor loads the draft, lists what changed, warns about changed email recipients, webhooks (separately when a webhook URL is new) or integrations (any field but the name) and, through the WordPress Heartbeat, about AI changes made while the form is open. Discard AI changes restores the saved version.
 - **Connections:** Create connection makes a WordPress Application Password (app ID `SurveyJS_AI::APP_ID`) that authenticates only on the SurveyJS MCP route `/wp-json/mcp/surveyjs`; other REST routes and XML-RPC reject it. Ready-made configs for Claude Code, Claude Desktop (via `@automattic/mcp-wordpress-remote`), Cursor and VS Code. Revoke on the same tab; deactivating the plugin deletes all connections.
 
 ### Email
 
-- **Email notification** to the site owner: Send To, From Name, From Email, Reply-To (an email question of the form), Subject, Message.
+- **Email notification** to the site owner: Send To, CC, BCC, From Name, From Email, Reply-To (an email question of the form), Subject, Message. Importers bring over CC and BCC.
 - **Auto-reply** to the respondent, sent to the address from the Reply-To question.
 - **Tags** in Subject and Message: `{all_fields}`, `{field:question_name}`, `{form_name}`, `{site_name}`, `{admin_email}`.
 - **HTML emails**, **file attachments** (files from a File Upload question, up to 18 MB in total per email) and a **Send test email** button.
@@ -47,12 +51,12 @@ The plugin version is the version of the SurveyJS libraries it ships (currently 
 - **Tags** in integration texts and mapped values: `{field:<question name>}`, `{all_fields}`, `{form_name}`, `{site_name}`, `{entry_id}`, `{entry_url}`. Answers are decoded from HTML entities first (`wp_kses` stores "&" as "&amp;").
 - **Delivery**: on submission the answers snapshot (`SurveyJS_Webhooks::snapshot()`, the webhook body without the `surveyjs_webhook_payload` filter) is queued per integration in the shared delivery queue; the request is built when it is sent, so a key replaced in between is used by the retries. 2xx: delivered. 429, 5xx and network errors are retried after 5 minutes, 1 hour and 6 hours (`Retry-After` is followed up to 6 hours); 401/403 too, and they mark the connection "Needs attention"; other 4xx are not retried. Timeout 15 s (`surveyjs_integration_timeout`), `wp_safe_remote_request()`, no redirects.
 - **Zapier** (`integrations/services/zapier.php`, `SurveyJS_Zapier`; the Zapier app is in `zapier-app/`, not in the plugin zip): not a connection and not a form integration. Settings > Integrations has a Zapier card: steps, the site address with Copy, API keys (Generate, shown once; `sjs_…` and the last 4 characters, who created it, Last used, Revoke) and the Zaps that get entries (form, since, last entry sent and its error, Remove). The form editor's Integrations tab lists the Zaps of the form. Keys (option `surveyjs_api_keys`, up to 20) are stored as `hash_hmac( sha256, key, wp_salt( 'auth' ) )`; a key acts as the admin who created it and stops working when that user can no longer `manage_options`; revoking a key removes its Zaps. REST API `surveyjs/v1` with the header `X-SurveyJS-Key`, HTTPS only (`is_ssl()` or an https `home_url()`; not required when `wp_get_environment_type()` is `local` or `development`, filter `surveyjs_api_require_https`): `GET /me`, `GET /forms`, `GET /forms/{id}/fields`, `GET /forms/{id}/entries?limit=3&sample_if_empty=1` (up to 25; a sample with `is_sample` when there are none), `POST /hooks` {`form_id`, `target_url`} (only `https://hooks.zapier.com`, filter `surveyjs_api_hook_hosts`; the same form and URL return the same subscription; up to 200, option `surveyjs_api_hooks`), `DELETE /hooks/{id}`. Each entry of a subscribed form is queued (type `zapier`) and posted as flat JSON: `id`, `entry_id`, `form_id`, `form_name`, `submitted_at`, `entry_url`, `site_name`, `site_url`, `answers` (question name → text), `all_fields` (filter `surveyjs_api_entry`). Retries as integrations; 410 (the Zap was turned off) removes the subscription.
-- **Adding a service** — one file: a class in `integrations/services/<id>.php` that ends with `SurveyJS_Integrations::register( '<class>' );` (the folder is loaded on start). A chat app with an incoming webhook URL (Discord, Microsoft Teams, Google Chat) extends `SurveyJS_Integration_Chat_Service` (`integrations/chat_service.php`): `id()`, `label()`, `description()`, `help_html()`, `url_pattern()`, `url_prefix()`, `message( $title, $text, $entry_url, $context )` (the JSON body), `text_message( $text )`, and optionally `escape()`, `field_line()`, `format_help()` and `outcome( $code )`. An email marketing service with an API key (Brevo, ActiveCampaign, MailerLite) extends `SurveyJS_Integration_Contacts_Service` (`integrations/contacts_service.php`): `credentials_from( $input )`, `account( $credentials )`, `lists()`, `fields( $credentials, $list )`, `subscribe( $credentials, $feed, $contact )` using `json_request()`, and optionally `credential_fields()` (e.g. an account URL), `list_label()`, `fields_label()`, `supports( $feature )` and `error_message()`; the form editor's "contacts" script (lists, field mapping, tags, options, consent) needs no code of its own. Anything else extends `SurveyJS_Integration_Service` (`integrations/service.php`), can refuse a setup with `feed_error( $feed )`, add rows after Conditions with `render_rows_after_conditions()` and add its own editor script with `surveyjsEditorItems.integrations.register( '<id>', { renderExtra, onRefresh, onFieldChange, onAction, error } )`. Add-ons register services with the filter `surveyjs_integration_services` instead.
+- **Adding a service** &ndash; one file: a class in `integrations/services/<id>.php` that ends with `SurveyJS_Integrations::register( '<class>' );` (the folder is loaded on start). A chat app with an incoming webhook URL (Discord, Microsoft Teams, Google Chat) extends `SurveyJS_Integration_Chat_Service` (`integrations/chat_service.php`): `id()`, `label()`, `description()`, `help_html()`, `url_pattern()`, `url_prefix()`, `message( $title, $text, $entry_url, $context )` (the JSON body), `text_message( $text )`, and optionally `escape()`, `field_line()`, `format_help()` and `outcome( $code )`. An email marketing service with an API key (Brevo, ActiveCampaign, MailerLite) extends `SurveyJS_Integration_Contacts_Service` (`integrations/contacts_service.php`): `credentials_from( $input )`, `account( $credentials )`, `lists()`, `fields( $credentials, $list )`, `subscribe( $credentials, $feed, $contact )` using `json_request()`, and optionally `credential_fields()` (e.g. an account URL), `list_label()`, `fields_label()`, `supports( $feature )` and `error_message()`; the form editor's "contacts" script (lists, field mapping, tags, options, consent) needs no code of its own. Anything else extends `SurveyJS_Integration_Service` (`integrations/service.php`), can refuse a setup with `feed_error( $feed )`, add rows after Conditions with `render_rows_after_conditions()` and add its own editor script with `surveyjsEditorItems.integrations.register( '<id>', { renderExtra, onRefresh, onFieldChange, onAction, error } )`. Add-ons register services with the filter `surveyjs_integration_services` instead.
 
 ### Webhooks
 
 - **Webhooks** (Integrations tab, below the integrations; setting `webhooks`, up to 50 per form; `webhooks.php`, `SurveyJS_Webhooks`, `editor/webhooks.js`): Name, Active, Webhook URL, Headers (up to 10 name/value pairs, e.g. `Authorization`, n8n Header Auth, Make's `x-make-apikey`; `Content-Type`, `Content-Length`, `Host`, `Connection`, `Transfer-Encoding`, `Expect` and `X-SurveyJS-*` are reserved; control characters are removed), Conditions, Send test request, Recent requests (last 10 of this webhook).
-- **Conditions** (`conditions.php`, `SurveyJS_Conditions`): "Send when all / any condition matches", up to 20 rules "question — operator — value", checked on the server against the submitted answers. Operators and comparison follow SurveyJS expressions: `equal`, `notequal`, `contains`, `notcontains`, `greater`, `less`, `empty`, `notempty`; text is trimmed, HTML entities decoded and compared case-insensitively, numbers as numbers; on multiple-choice answers `equal` and `contains` check the selected values. No rules: sent for every entry.
+- **Conditions** (`conditions.php`, `SurveyJS_Conditions`): "Send when all / any condition matches", up to 20 rules "question &ndash; operator &ndash; value", checked on the server against the submitted answers. Operators and comparison follow SurveyJS expressions: `equal`, `notequal`, `contains`, `notcontains`, `greater`, `less`, `empty`, `notempty`; text is trimmed, HTML entities decoded and compared case-insensitively, numbers as numbers; on multiple-choice answers `equal` and `contains` check the selected values. No rules: sent for every entry.
 - **Delivery**: on submission the JSON body is built once and queued per webhook in the shared delivery queue (below), and `spawn_cron()` is called, so the respondent never waits for the other server. `wp_safe_remote_post()`, timeout 10 s (`surveyjs_webhook_timeout`), no redirects. Not 2xx or an error: retried after 5 minutes and after 1 hour with the same body and the same `X-SurveyJS-Delivery`.
 - **Headers**: `Content-Type: application/json; charset=utf-8`, `X-SurveyJS-Event` (`entry.submitted` or `test`), `X-SurveyJS-Delivery`, plus the custom headers.
 - **Body**: `event`, `form` {`id`, `name`}, `entry` {`id`, `submitted_at` (ISO 8601, UTC), `url` (admin link to the entry); `id` and `url` are `null` when entries are not stored}, `site` {`name`, `url`}, `answers` (every question name → answer as display text, `""` when unanswered, plus other submitted values such as calculated values; flat, so Zapier, Make and n8n map it field by field), `data` (answers as SurveyJS stores them; file `content` is a signed download link), `fields` (`name`, `title`, `text` per question). File links work for 7 days (1 day when entries are not stored). Filter: `surveyjs_webhook_payload`.
@@ -66,7 +70,7 @@ The plugin version is the version of the SurveyJS libraries it ships (currently 
 
 ### Entries
 
-- Entries are stored in WordPress (can be turned off per form). Entries table with a column per question, entry view, delete and CSV export.
+- Entries are stored in WordPress (can be turned off per form). Entries table with a column per question, entry view, statuses (Unread, Read, Partial, Spam), bulk actions, delete and CSV export.
 - **Partial entries** (off by default): answers of multi-page forms are saved on each next page and listed under Partial until the form is submitted. Unfinished entries are deleted after 30 days unless you click Keep.
 
 ### Form restrictions
@@ -110,35 +114,37 @@ See also the [featured demos](https://surveyjs.io/form-library/examples/overview
 
 ## Screenshots
 
-The screenshots were taken before 3.2.8. Screenshots 2–4 show Survey Creator, which is now in SurveyJS Forms Add-on.
-
-**Admin UI with your SurveyJS forms:**
+**Form editor: form JSON and a live preview.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-1.png?raw=true)
 
-**Survey Creator: drag-and-drop form building (SurveyJS Forms Add-on):**
+**AI assistant in the form editor: changes arrive as a draft to review.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-2.png?raw=true)
 
-**Survey Creator: GUI for conditional rules (SurveyJS Forms Add-on):**
+**Theme tab: predefined themes, Adaptive theme, Match your site with AI.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-3.png?raw=true)
 
-**Survey Creator: Theme Editor (SurveyJS Forms Add-on):**
+**Restrictions: entry limits, entries per person, schedule and login required.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-4.png?raw=true)
 
-**Add a block with your SurveyJS form:**
+**Integrations: send entries to Slack with tags and conditions.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-5.png?raw=true)
 
-**Embed and publish your form:**
+**Add New Form: templates by category, Create with AI and your own templates.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-6.png?raw=true)
 
-**View the result:**
+**AI Client settings: connect your AI provider.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-7.png?raw=true)
+
+**Free SurveyJS Forms Add-on: Survey Creator, the drag & drop form builder.**
+
+![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-8.png?raw=true)
 
 ## Requirements
 
@@ -211,7 +217,7 @@ Without it the files stay protected by their random names and by answers linking
 
 ## Updates (SurveyJS Forms and SurveyJS Forms Add-on)
 
-SurveyJS Forms and SurveyJS Forms Add-on are always released together, with the same version number as the SurveyJS libraries (for example, 3.2.8). Releases are backward compatible, so always install the latest versions.
+SurveyJS Forms and SurveyJS Forms Add-on are always released together, with the same version number. That number is the plugins' own and is separate from the version of the SurveyJS libraries they ship. Releases are backward compatible, so always install the latest versions.
 
 - **SurveyJS Forms** updates from the WordPress.org directory as usual: manually or with WordPress auto-updates.
 - **SurveyJS Forms Add-on** is not in the directory and follows SurveyJS Forms. When SurveyJS Forms is updated (single, bulk or auto-update) and the update succeeds, the add-on downloads the latest zip from surveyjs.io at the end of the same request and installs itself over the old copy. The add-on stays active. While a SurveyJS Forms update is pending, its row on the Plugins screen says "SurveyJS Forms Add-on will be updated to the same version automatically." After an update on the Plugins screen, the add-on row shows the new version without a page reload.
@@ -234,9 +240,9 @@ SurveyJS Forms and SurveyJS Forms Add-on are always released together, with the 
 SurveyJS Forms owns all data (the `sjs_form` post type and the `{prefix}sjs_results` table) and exposes generic hooks; the add-on adds its features through them. Without anything hooked in, the plugin behaves as before. The full contract (constants, admin pages, the `window.surveyjsEditor` JavaScript API, every hook with its arguments) is described in the add-on repository's DEVELOPMENT.md, section "Developer: the extension contract in SurveyJS Forms".
 
 - Actions: `surveyjs_admin_menu`, `surveyjs_admin_enqueue_scripts`, `surveyjs_register_settings`, `surveyjs_render_editor`, `surveyjs_editor_email_rows`, `surveyjs_render_results_view`, `surveyjs_results_title_actions`, `surveyjs_entries_bulk_action_<action>`, `surveyjs_enqueue_form_assets`, `wp_surveyjs_save_result`.
-- AI (MCP): action `surveyjs_ai_register_abilities` (register more abilities with `SurveyJS_AI_Abilities::register_ability()`; category `surveyjs`), filters `surveyjs_ai_form_settings_schema`, `surveyjs_ai_read_only_form_settings`, `surveyjs_ai_sensitive_form_settings`, `surveyjs_ai_question_types`, `surveyjs_ai_instructions`, `surveyjs_ai_docs_server_url`. Details in the add-on repository's DEVELOPMENT.md.
-- Filters: `surveyjs_editor_tabs`, `surveyjs_form_settings_defaults`, `surveyjs_form_settings_sanitize`, `surveyjs_form_row_actions`, `surveyjs_results_views`, `surveyjs_entry_row_actions`, `surveyjs_entries_bulk_actions`, `surveyjs_form_client_config`, `surveyjs_save_result_response`, `surveyjs_notification_attachments`, `surveyjs_notification_tags`, `surveyjs_webhook_payload`, `surveyjs_webhook_timeout`, `surveyjs_integration_services`, `surveyjs_integration_timeout`, `surveyjs_form_locale`, `surveyjs_show_addon_upsell`.
-- Other settings: `SURVEYJS_SITE_URL` constant / `surveyjs_site_url` filter (surveyjs.io address, default `https://surveyjs.io`; the UI Builder and the add-on page URLs are built from it; the add-on download URL is `surveyjs_addon_package_url`), `surveyjs_allowed_upload_extensions`, `surveyjs_max_upload_size`, `surveyjs_unattached_upload_lifetime`, `surveyjs_partial_entry_lifetime`, `surveyjs_entry_ip`, `surveyjs_import_entries_per_request`.
+- AI (MCP): action `surveyjs_ai_register_abilities` (register more abilities with `SurveyJS_AI_Abilities::register_ability()`; category `surveyjs`), filters `surveyjs_ai_form_settings_schema`, `surveyjs_ai_read_only_form_settings`, `surveyjs_ai_sensitive_form_settings`, `surveyjs_ai_question_types`, `surveyjs_ai_instructions`, `surveyjs_ai_docs_server_url`, `surveyjs_ai_plugin_guide` (the plugin guide the AI reads; the add-on appends its features) and `surveyjs_ai_admin_urls` (admin links in that guide). AI chat: `surveyjs_ai_chat_abilities` (`$names, $form`; abilities the chat may call), `surveyjs_ai_chat_system_instruction`, `surveyjs_ai_chat_providers` (provider rows of the AI Client checklist), `surveyjs_ai_chat_client_available` (return `false` to turn the chat off). Details in the add-on repository's DEVELOPMENT.md.
+- Filters: `surveyjs_editor_tabs`, `surveyjs_form_settings_defaults`, `surveyjs_form_settings_sanitize`, `surveyjs_form_row_actions`, `surveyjs_results_views`, `surveyjs_entry_row_actions`, `surveyjs_entries_bulk_actions`, `surveyjs_form_client_config`, `surveyjs_save_result_response`, `surveyjs_notification_attachments`, `surveyjs_notification_tags`, `surveyjs_webhook_payload`, `surveyjs_webhook_timeout`, `surveyjs_integration_services`, `surveyjs_integration_timeout`, `surveyjs_form_locale`, `surveyjs_show_addon_upsell`, `surveyjs_visual_editor_enabled` (`true` when a visual editor such as the add-on's Survey Creator replaces the JSON editor; changes the texts on Add New Form and Support), `surveyjs_count_form_views` (`$count, $form_id`; return `false` to stop counting views and submissions of a form).
+- Other settings: `SURVEYJS_SITE_URL` constant / `surveyjs_site_url` filter (surveyjs.io address, default `https://surveyjs.io`; the UI Builder and the add-on page URLs are built from it; the add-on download URL is `surveyjs_addon_package_url`), `surveyjs_allowed_upload_extensions`, `surveyjs_max_upload_size`, `surveyjs_unattached_upload_lifetime`, `surveyjs_partial_entry_lifetime`, `surveyjs_entry_ip`, `surveyjs_import_entries_per_request`, `surveyjs_import_json_max_bytes` (largest SurveyJS JSON import, default 5 MB).
 
 ### File storage
 
@@ -250,16 +256,16 @@ Files from File Upload questions go through a storage object; the default one (`
 
 Hooks:
 
-- `surveyjs_file_storage` (filter) — `( SurveyJS_File_Storage $storage )`. Return your own implementation of the `SurveyJS_File_Storage` interface; anything else is ignored with a `_doing_it_wrong()` notice. Applied once per request.
-- `surveyjs_upload_dir` (filter) — `( array $dir )`, `path` and `url` of the default storage's folder. For a different folder without writing a class.
-- `surveyjs_file_download_capability` (filter) — `( string $capability )`, default `manage_options`.
-- `surveyjs_can_download_file` (filter) — `( bool $allowed, string $key, ?object $entry, int $user_id )`. `$allowed` is `true` for the capability or a valid signed link; `$entry` is the entry (as `SurveyJS_Entries::find_entry()` returns it) or `null` while the file is not saved with an entry. Example: let respondents open files of their own entries — `return $allowed || ( $entry && $user_id && $entry->user_id === $user_id );`.
-- `surveyjs_file_serve_headers` (filter) — `( array $headers, string $key, ?object $entry )`, `name => value`. When it adds `X-Accel-Redirect` or `X-Sendfile`, the default storage sends only the headers and lets the web server send the file.
-- `surveyjs_file_answer_content` (filter) — `( string $url, string $key )`, the value saved in the answer. Return `$key` to save only the key; a value that does not lead back to the same key is ignored.
-- `surveyjs_file_saved` (action) — `( string $key, array $context, SurveyJS_File_Storage $storage )`, `$context`: `form_id`, `original_name`, `mime`, `size`. For mirroring or audit logs.
-- `surveyjs_file_deleted` (action) — `( string $key, SurveyJS_File_Storage $storage )`.
+- `surveyjs_file_storage` (filter) &ndash; `( SurveyJS_File_Storage $storage )`. Return your own implementation of the `SurveyJS_File_Storage` interface; anything else is ignored with a `_doing_it_wrong()` notice. Applied once per request.
+- `surveyjs_upload_dir` (filter) &ndash; `( array $dir )`, `path` and `url` of the default storage's folder. For a different folder without writing a class.
+- `surveyjs_file_download_capability` (filter) &ndash; `( string $capability )`, default `manage_options`.
+- `surveyjs_can_download_file` (filter) &ndash; `( bool $allowed, string $key, ?object $entry, int $user_id )`. `$allowed` is `true` for the capability or a valid signed link; `$entry` is the entry (as `SurveyJS_Entries::find_entry()` returns it) or `null` while the file is not saved with an entry. Example: let respondents open files of their own entries &ndash; `return $allowed || ( $entry && $user_id && $entry->user_id === $user_id );`.
+- `surveyjs_file_serve_headers` (filter) &ndash; `( array $headers, string $key, ?object $entry )`, `name => value`. When it adds `X-Accel-Redirect` or `X-Sendfile`, the default storage sends only the headers and lets the web server send the file.
+- `surveyjs_file_answer_content` (filter) &ndash; `( string $url, string $key )`, the value saved in the answer. Return `$key` to save only the key; a value that does not lead back to the same key is ignored.
+- `surveyjs_file_saved` (action) &ndash; `( string $key, array $context, SurveyJS_File_Storage $storage )`, `$context`: `form_id`, `original_name`, `mime`, `size`. For mirroring or audit logs.
+- `surveyjs_file_deleted` (action) &ndash; `( string $key, SurveyJS_File_Storage $storage )`.
 - Core upload hooks, so virus scanners and other upload checks also see respondents' files: `wp_handle_upload_prefilter` gets each file (`name`, `type`, `tmp_name`, `error`, `size`) before the plugin's type and size checks; a non-numeric `error` refuses the file and the message is shown under the question. Changes to `name` or `tmp_name` are ignored (the key is generated and the uploaded file is read as received). `wp_handle_upload_overrides` gets `array( 'test_form' => false )`; its `mimes` can narrow the allowed types further (the plugin's own list still applies). The `wp_handle_upload` filter is not applied after saving: plugins on it treat the file as a public upload (offloaders copy it to public storage), which would expose private files.
-- `surveyjs_notification_attachments` (filter, see the add-on contract) — paths may also be stream paths (`vip://`, `s3://`): PHPMailer refuses them, so the plugin copies such files to a temporary file for the email and deletes the copy at the end of the request.
+- `surveyjs_notification_attachments` (filter, see the add-on contract) &ndash; paths may also be stream paths (`vip://`, `s3://`): PHPMailer refuses them, so the plugin copies such files to a temporary file for the email and deletes the copy at the end of the request.
 
 The interface:
 
@@ -341,8 +347,11 @@ With S3 Uploads and the default storage, objects get the plugin-wide ACL (`S3_UP
 
 All of them are optional; form answers are never sent to them, except to Akismet when its check is on for a form. Form answers also go to the webhook URLs a site administrator adds to a form (see Webhooks), and to Slack or Mailchimp when an administrator connects an account and adds an integration to a form (see Integrations).
 
-- **SurveyJS UI Builder** (surveyjs.io): only when the user clicks Open in free UI Builder. The form ID, name, form JSON and theme JSON are sent. [Terms of Use](https://surveyjs.io/terms-use), [Privacy Policy](https://surveyjs.io/privacy-policy).
+- **SurveyJS UI Builder** (surveyjs.io): only when the user clicks Build on SurveyJS website. The form ID, name, form JSON, theme JSON and the Privacy Policy address are sent. [Terms of Use](https://surveyjs.io/terms-use), [Privacy Policy](https://surveyjs.io/privacy-policy).
 - **SurveyJS documentation MCP server** (`https://mcp.surveyjs.io/mcp`, Streamable HTTP, no auth): only when the AI connection is on and a connected AI app calls `surveyjs-search-docs` or `surveyjs-find-api-docs`. The search words (or class and property name) are sent with `wp_safe_remote_post()`; nothing about the site. URL filter: `surveyjs_ai_docs_server_url`.
+- **AI apps (MCP)** and **your AI provider** (AI chat: Anthropic, OpenAI or Google): only when the AI connection is on or a provider is connected. They receive the forms and settings the AI reads; the chat also sends your messages and attached files; entries only when reading entries is allowed. The provider's own terms apply.
+- **Voice input** in the AI chat uses the browser's speech recognition, which may send the audio to the browser maker (Google in Chrome, Microsoft in Edge, Apple in Safari). SurveyJS Forms never receives the audio.
+- **SurveyJS Forms Add-on page** (surveyjs.io/wordpress): the Get the Free Add-on links carry the admin URL and where the link was clicked (`utm_medium`).
 - **Google reCAPTCHA**, **Cloudflare Turnstile** and **hCaptcha**: only when chosen in Settings and turned on for a form. See "External services" in `readme.txt`.
 - **Akismet** (through the Akismet plugin's `Akismet::http_post()`): only when Akismet is active and connected and "Check entries with Akismet" is on for a form. The respondent's name, email, website and text answers, IP address and user agent are sent.
 - **Slack** (`https://hooks.slack.com/services/…`): only when an administrator connects a Slack incoming webhook on Settings > Integrations (a short "connected" message is posted then and on Test) and adds a Slack integration to a form. The message with the heading, the answers chosen in its text and a link to the entry is sent for each entry. [Terms](https://slack.com/terms-of-service), [Privacy Policy](https://slack.com/trust/privacy/privacy-policy).
@@ -368,13 +377,13 @@ UI Builder messages have `source: "surveyjs-ui-builder"`, editor messages `sourc
 ### Development
 
 - Plugin source: the repository root. Development files (tests, scripts, tool configs, this README) are marked `export-ignore` in `.gitattributes`, so the WordPress.org zip (`git archive --prefix=surveyjs/ HEAD`) and the Composer package `surveyjs/surveyjs-forms` contain only the plugin. A new development file or folder at the root needs an `export-ignore` line; CI fails when a known development file gets into the zip. WordPress.org assets (banners, icons, screenshots): `.wordpress-org`. The user-facing readme is `readme.txt`.
-- Tests (Playwright): `npm run test:unit`, `npm run test:e2e`. The e2e tests run against the demo site (`demo/`, `docker compose`, http://localhost:9876; override with `WP_BASE_URL`, `WP_USERNAME`, `WP_PASSWORD`, `MAILPIT_URL`; set `WP_CONTAINER` for the tests that run PHP in the container).
+- Tests (Playwright): `npm run test:unit`, `npm run test:e2e`. The e2e tests run against the demo site (`demo/` in the parent workspace, not in this repository; `docker compose`, http://localhost:9876; override with `WP_BASE_URL`, `WP_USERNAME`, `WP_PASSWORD`, `MAILPIT_URL`; set `WP_CONTAINER` for the tests that run PHP in the container).
 - Templates: `npm run update-templates [-- <local checkout>]` replaces `templates/` with the templates repository (latest commit or a local checkout); `source.txt` records the commit. Category labels come from `categories.json` in the templates repository root and are generated into `categories.php` as literal `__()` calls; the script fails if the file is missing or a category folder has no label.
 
-**Update test site** (`sandboxes/pro-update-test/`, http://localhost:9905, user `sandbox` / password `sandbox`). Run the scripts in Git Bash with Docker running.
+**Update test site** (`sandboxes/pro-update-test/` in the parent workspace, not in this repository; http://localhost:9905, user `sandbox` / password `sandbox`). Run the scripts in Git Bash with Docker running.
 
 - `setup.sh` starts the containers, installs WordPress and runs `reset.sh`.
-- `reset.sh [mode]` copies SurveyJS Forms from the `git/surveyjs-wordpress` working tree and the add-on from the `git/surveyjs-wordpress-pro` working tree into the site, offers SurveyJS Forms with the version `<current>.1` as an update, and serves an add-on zip with the same version instead of the surveyjs.io download. Modes:
+- `reset.sh [mode]` copies SurveyJS Forms from the `git/surveyjs-wordpress` working tree and the add-on from the `git/surveyjs-wordpress-addon` working tree into the site, offers SurveyJS Forms with the version `<current>.1` as an update, and serves an add-on zip with the same version instead of the surveyjs.io download. Modes:
   - no mode: both plugins have the same version; update SurveyJS Forms and check that the add-on follows.
   - `base-older`: the installed add-on gets the version 9.9.9, so the notice asks to update SurveyJS Forms.
   - `pro-older`: the installed add-on gets the version 0.0.1, so the notice asks to update SurveyJS Forms Add-on.
@@ -400,7 +409,7 @@ Check out SurveyJS [Release Notes](https://surveyjs.io/stay-updated/release-note
 ## Our web sites
 
 * [https://surveyjs.io/](https://surveyjs.io/)
-* [http://devsoftbaltic.com/](http://devsoftbaltic.com/)
+* [https://devsoftbaltic.com/](https://devsoftbaltic.com/)
 
 ## Contact us
 
