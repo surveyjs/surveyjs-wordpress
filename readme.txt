@@ -3,7 +3,7 @@ Contributors: devsoftbaltic
 Tags: contact form, form builder, ai, survey, quiz
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 3.2.8
+Stable tag: 3.0.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -97,7 +97,7 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 
 == Changelog ==
 
-= 3.2.8 =
+= 3.0.0 =
 * Survey Creator has moved to the free SurveyJS Forms Add-on.
 * Added: AI chat and MCP connection for AI assistants.
 * Added: webhooks, Slack and Mailchimp integrations.
@@ -108,5 +108,5 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 
 == Upgrade Notice ==
 
-= 3.2.8 =
+= 3.0.0 =
 Survey Creator, the visual form designer, has moved to the free SurveyJS Forms Add-on (surveyjs.io/wordpress). Your forms and entries are not affected. Without the add-on, edit forms in the new JSON editor or in the free online UI Builder.
