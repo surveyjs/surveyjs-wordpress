@@ -33,7 +33,7 @@ jobs:
           path: ${{ runner.temp }}/dist
       - working-directory: ${{ runner.temp }}/dist
         run: |
-          tag_sha="$(gh api "repos/$GH_REPO/commits/$VERSION" --jq .sha 2> /dev/null || true)"
+          tag_sha="$(gh api "repos/$GH_REPO/commits/refs/tags/$VERSION" --jq .sha 2> /dev/null)" || tag_sha=""
           if [ -n "$tag_sha" ] && [ "$tag_sha" != "$GITHUB_SHA" ]; then
             echo "::error::Tag $VERSION already exists on $tag_sha, this run is $GITHUB_SHA"
             exit 1
