@@ -7,7 +7,7 @@ SurveyJS Forms and the SurveyJS Forms Add-on (https://github.com/surveyjs/survey
 When asked to prepare release X, change these files on `master`:
 
 1. `surveyjs.php`: `Version: X` and `define( 'SURVEYJS_VERSION', 'X' );`.
-2. `changelog.txt`: add a `= X =` entry at the top. Its text becomes the notes of the GitHub Release, so write it for site owners: one summary line, a blank line, then `* Added: …`, `* Changed: …`, `* Fixed: …` items, one line each. Take the changes from `git log <previous tag>..HEAD` and ask the user what to put first when it is not clear.
+2. `changelog.txt`: add a `= X =` entry at the top. Its text becomes the notes of the GitHub Release, so write it for site owners in Markdown: `### Important Changes` (only when there are any), `### New Features`, `### Bug Fixes` with `- ` items, one line each, then the SurveyJS library version the plugin is built on and the `[SurveyJS Release Notes](https://surveyjs.io/stay-updated/release-notes/)` link. Use `###`, never `##`: wordpress.org reads a `##` line in `readme.txt` as a new section. Follow the `3.0.0` entry. Take the changes from `git log <previous tag>..HEAD` and ask the user what to put first when it is not clear.
 3. `readme.txt`:
    - `Stable tag: X`;
    - under `== Changelog ==` replace the previous entry with the same `= X =` entry, word for word as in `changelog.txt`, followed by the `[Full changelog]` link. Only the latest version stays in `readme.txt`;
