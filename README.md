@@ -1,6 +1,6 @@
-# SurveyJS Forms &mdash; Contact Forms, Surveys & Quizzes
+# SurveyJS Forms for WordPress &mdash; Contact Forms, Surveys & Quizzes
 
-SurveyJS Forms is a WordPress plugin for contact forms, surveys, quizzes and multi-page forms. Forms run on the open-source [SurveyJS Form Library](https://surveyjs.io/form-library) and are added to pages with a block or a shortcode. Entries, emails and uploaded files stay on your site.
+SurveyJS Forms for WordPress is a WordPress plugin for contact forms, surveys, quizzes and multi-page forms. Forms run on the open-source [SurveyJS Form Library](https://surveyjs.io/form-library) and are added to pages with a block or a shortcode. Entries, emails and uploaded files stay on your site.
 
 The plugin has its own version number, separate from the SurveyJS libraries it ships (currently SurveyJS Form Library 3.2.8 in `libs/library/`).
 
