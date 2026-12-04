@@ -117,15 +117,27 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 == Changelog ==
 
 = 3.0.0 =
-Rebuilt on SurveyJS Form Library 3.2.8.
+### Important Changes
 
-* Survey Creator, the drag & drop designer, has moved to the free SurveyJS Forms Add-on.
-* Added: AI chat and MCP connection for AI assistants.
-* Added: email notifications and auto-replies with CC, BCC and attachments.
-* Added: 100+ form templates and your own templates.
-* Added: webhooks, Slack, Mailchimp and Zapier integrations.
-* Added: spam protection, restrictions, partial entries, Save & Resume and form importers.
-* Added: Trash for forms.
+**Survey Creator has moved to the free SurveyJS Forms Add-On**, which also includes entry analytics and PDF export. We distribute these features separately to meet the WordPress.org Plugin Directory’s licensing requirements.
+
+[Install and activate the add-on](https://github.com/surveyjs/surveyjs-wordpress-addon#install-from-the-zip) to continue using the drag-and-drop form designer after upgrading.
+
+### New Features
+
+- AI chat with support for connections to external AI assistants through the Model Context Protocol (MCP).
+- Email notifications and automatic replies with CC, BCC, and attachments.
+- 100+ ready-to-use form templates and the option to save your own forms as reusable templates.
+- Webhooks and integrations with Slack, Mailchimp, and Zapier.
+- Spam protection and form restrictions.
+- Partial entries that capture responses from unfinished forms.
+- Save & Resume for respondents who want to save their progress and finish later.
+- Form importers for bringing existing forms into SurveyJS Forms.
+- Trash for forms you no longer need.
+
+The plugin has been rebuilt on SurveyJS Form Library v3.2.8 and includes the library’s features and improvements up to that release.
+
+[SurveyJS Release Notes](https://surveyjs.io/stay-updated/release-notes/)
 
 [Full changelog](https://plugins.svn.wordpress.org/surveyjs/trunk/changelog.txt)
 
