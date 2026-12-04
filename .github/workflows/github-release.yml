@@ -27,24 +27,39 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: changelog.txt
+          sparse-checkout-cone-mode: false
+          path: src
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: plugin
           path: ${{ runner.temp }}/dist
       - working-directory: ${{ runner.temp }}/dist
+        env:
+          CHANGELOG: ${{ github.workspace }}/src/changelog.txt
         run: |
           tag_sha="$(gh api "repos/$GH_REPO/commits/refs/tags/$VERSION" --jq .sha 2> /dev/null)" || tag_sha=""
           if [ -n "$tag_sha" ] && [ "$tag_sha" != "$GITHUB_SHA" ]; then
             echo "::error::Tag $VERSION already exists on $tag_sha, this run is $GITHUB_SHA"
             exit 1
           fi
-          notes="Built by $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID from $GITHUB_SHA."
+          awk -v h="= $VERSION =" '
+            $0 == h { f = 1; next }
+            f && /^=+ .* =+$/ { exit }
+            f { line[++n] = $0 }
+            END { s = 1; while (s <= n && line[s] == "") s++; while (n >= s && line[n] == "") n--; for (i = s; i <= n; i++) print line[i] }
+          ' "$CHANGELOG" > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || { echo "::error file=changelog.txt::No \"= $VERSION =\" section"; exit 1; }
+          printf '\n---\nBuilt by %s/%s/actions/runs/%s from %s.\n' "$GITHUB_SERVER_URL" "$GH_REPO" "$GITHUB_RUN_ID" "$GITHUB_SHA" >> "$RUNNER_TEMP/notes.md"
           if draft="$(gh release view "$VERSION" --json isDraft --jq .isDraft 2> /dev/null)"; then
             [ "$draft" = true ] || { echo "::error::Release $VERSION is already published"; exit 1; }
-            gh release edit "$VERSION" --target "$GITHUB_SHA" --notes "$notes"
+            gh release edit "$VERSION" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notes.md"
             gh release upload "$VERSION" ./*.zip SHA256SUMS --clobber
           else
-            gh release create "$VERSION" ./*.zip SHA256SUMS --draft --target "$GITHUB_SHA" --title "$VERSION" --notes "$notes"
+            gh release create "$VERSION" ./*.zip SHA256SUMS --draft --target "$GITHUB_SHA" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
           fi
           echo "Draft: $(gh release view "$VERSION" --json url --jq .url)" >> "$GITHUB_STEP_SUMMARY"
 

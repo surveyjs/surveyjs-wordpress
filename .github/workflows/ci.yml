@@ -43,11 +43,26 @@ jobs:
             echo "::error file=readme.txt::Changelog and Upgrade Notice need a \"= $version =\" entry"
             fail=1
           fi
+          section() {
+            awk -v h="= $1 =" '
+              $0 == h { f = 1; next }
+              f && (/^=+ .* =+$/ || /^\[Full changelog\]/) { exit }
+              f { line[++n] = $0 }
+              END { s = 1; while (s <= n && line[s] == "") s++; while (n >= s && line[n] == "") n--; for (i = s; i <= n; i++) print line[i] }
+            ' "$2"
+          }
+          if [ -z "$(section "$version" changelog.txt)" ]; then
+            echo "::error file=changelog.txt::No \"= $version =\" section: the GitHub Release takes its notes from it"
+            fail=1
+          elif [ "$(section "$version" changelog.txt)" != "$(section "$version" readme.txt)" ]; then
+            echo "::error file=readme.txt::The \"= $version =\" Changelog entry must be the same text as in changelog.txt"
+            fail=1
+          fi
           [ "$fail" = 0 ] || exit 1
           mkdir -p dist
           git archive --format=zip --prefix=surveyjs/ -o "dist/surveyjs-$version.zip" HEAD
           unzip -q "dist/surveyjs-$version.zip" -d dist
-          for dev in .github .gitattributes .gitignore .wordpress-org .wp-env.json README.md LICENSE.md composer.json composer.lock \
+          for dev in .github .gitattributes .gitignore .wordpress-org .wp-env.json AGENTS.md CLAUDE.md README.md LICENSE.md composer.json composer.lock \
             package.json package-lock.json phpcs.xml.dist playwright.config.js scripts tests; do
             if [ -e "dist/surveyjs/$dev" ]; then
               echo "::error file=.gitattributes::$dev must not be in the plugin zip, add it to export-ignore"

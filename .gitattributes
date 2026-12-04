@@ -8,6 +8,8 @@
 /.gitignore export-ignore
 /.wordpress-org export-ignore
 /.wp-env.json export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
 /README.md export-ignore
 /LICENSE.md export-ignore
 /composer.json export-ignore

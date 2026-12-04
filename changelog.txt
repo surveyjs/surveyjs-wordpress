@@ -1,12 +1,15 @@
 === SurveyJS Forms Changelog ===
 
 = 3.0.0 =
-Survey Creator, the visual form designer, has moved to the free SurveyJS Forms Add-on. Your forms and entries are not affected. Without the add-on, edit forms in the new JSON editor or in the free online UI Builder.
-Added: AI. Build and change forms by asking the AI chat right in your WordPress admin (your own API key, WordPress 7.0 or later) or your own AI assistant such as Claude, ChatGPT or Cursor through MCP. Off by default; AI changes are drafts until you click Save.
-Added: CC and BCC fields for the email notification and the auto-reply; form importers now bring over CC and BCC addresses.
-Added: webhooks. Send every entry as JSON to Zapier, Make, n8n or any URL, with conditions, custom headers, a test button, a request log and automatic retries.
-Added: Trash for forms. A deleted form goes to the Trash with its entries, so you can restore it with Undo or from the Trash view; WordPress deletes it permanently with its entries after 30 days.
-Added: integrations with Slack and Mailchimp. Connect accounts once on Settings > Integrations (keys are stored encrypted), then send each entry to a Slack channel or a Mailchimp audience from the form's new Integrations tab, with field mapping, tags, conditions, a test button, retries and Send again.
+Rebuilt on SurveyJS Form Library 3.2.8.
+
+* Survey Creator, the drag & drop designer, has moved to the free SurveyJS Forms Add-on.
+* Added: AI chat and MCP connection for AI assistants.
+* Added: email notifications and auto-replies with CC, BCC and attachments.
+* Added: 100+ form templates and your own templates.
+* Added: webhooks, Slack, Mailchimp and Zapier integrations.
+* Added: spam protection, restrictions, partial entries, Save & Resume and form importers.
+* Added: Trash for forms.
 
 = 2.5.7 =
 Fixed: a survey failed to load on a page when its JSON contained escaped double quotes, for example in an HTML link or an expression.
