@@ -71,8 +71,8 @@ jobs:
     uses: ./.github/workflows/github-release.yml
     with:
       version: ${{ needs.verify.outputs.version }}
-      # Dry run until the test release runs pass: then set publish and the two `if:` below to true.
-      publish: false
+      # A dry run: false here and in the two `if:` below.
+      publish: true
 
   cdn:
     name: Upload ${{ needs.verify.outputs.version }} zip to cdn.surveyjs.io
@@ -106,7 +106,7 @@ jobs:
   wordpress-org:
     name: Deploy ${{ needs.verify.outputs.version }} to wordpress.org SVN
     needs: [verify, github-release]
-    if: false
+    if: true
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -134,7 +134,7 @@ jobs:
   packagist:
     name: Packagist ${{ needs.verify.outputs.version }}
     needs: [verify, github-release]
-    if: false
+    if: true
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
