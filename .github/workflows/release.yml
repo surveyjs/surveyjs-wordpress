@@ -74,6 +74,35 @@ jobs:
       # Dry run until the test release runs pass: then set publish and the two `if:` below to true.
       publish: false
 
+  cdn:
+    name: Upload ${{ needs.verify.outputs.version }} zip to cdn.surveyjs.io
+    needs: [verify, ci, github-release]
+    if: ${{ !cancelled() && needs.ci.result == 'success' && needs.github-release.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    environment:
+      name: cdn
+      url: https://cdn.surveyjs.io/${{ vars.AZURE_BLOB_CONTAINER || 'wordpress' }}/surveyjs.zip
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_CONNECTION_STRING }}
+      CONTAINER: ${{ vars.AZURE_BLOB_CONTAINER || 'wordpress' }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plugin
+          path: ${{ runner.temp }}/dist
+      - working-directory: ${{ runner.temp }}/dist
+        run: |
+          upload() {
+            az storage blob upload --container-name "$CONTAINER" \
+              --file "$1" --name "$2" --content-type application/zip --content-cache-control no-cache \
+              --overwrite --only-show-errors
+          }
+          upload "surveyjs-$VERSION.zip" "surveyjs-$VERSION.zip"
+          upload "surveyjs-$VERSION.zip" surveyjs.zip
+
   wordpress-org:
     name: Deploy ${{ needs.verify.outputs.version }} to wordpress.org SVN
     needs: [verify, github-release]
