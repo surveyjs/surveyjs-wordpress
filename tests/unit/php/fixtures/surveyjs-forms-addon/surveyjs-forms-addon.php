@@ -1,5 +1,5 @@
 <?php
-// SurveyJS Forms Add-on at commit 709f874 (surveyjs-wordpress-addon): its admin bar item used SurveyJS_Admin_Bar,
+// SurveyJS Forms Add-On at commit 709f874 (surveyjs-wordpress-addon): its admin bar item used SurveyJS_Admin_Bar,
 // which SurveyJS Forms later removed, and every admin page failed with "Class SurveyJS_Admin_Bar not found".
 define( 'SURVEYJS_ADDON_FILE', __FILE__ );
 

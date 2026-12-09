@@ -12,14 +12,14 @@ Use this guide to answer "how do I…" questions about the plugin. Tell the user
 
 ## Building a form
 
-- Without SurveyJS Forms Add-on the form is edited as SurveyJS JSON on the Config tab (Monaco editor with error checking and a live preview), or in the free online UI Builder (button "Build on SurveyJS website" above the JSON): it opens the form in a new tab and sends the result back to the editor.
-- With SurveyJS Forms Add-on (free add-on from surveyjs.io) the Config tab becomes the visual Survey Creator (drag and drop).
+- Without SurveyJS Forms Add-On the form is edited as SurveyJS JSON on the Config tab (Monaco editor with error checking and a live preview), or in the free online UI Builder (button "Build on SurveyJS website" above the JSON): it opens the form in a new tab and sends the result back to the editor.
+- With SurveyJS Forms Add-On (free add-on from surveyjs.io) the Config tab becomes the visual Survey Creator (drag and drop).
 - "GDPR agreement" checkbox (above the JSON editor) adds a required consent checkbox with a link to the Privacy Policy page.
 - "Save as Template" in the editor header saves the form as a template for new forms.
 
 ## JSON issues ("Form saved with N issues")
 
-- The form editor checks the form JSON with the SurveyJS linter: in Survey Creator's JSON Editor tab with SurveyJS Forms Add-on, in the Static analysis panel under the JSON editor of the Config tab without the add-on. The form still saves; Save then says "Form saved with N issues", lists the first ones and offers "Review and fix" (opens the JSON editor at the first issue) and, when the AI chat is set up, "Fix with AI".
+- The form editor checks the form JSON with the SurveyJS linter: in Survey Creator's JSON Editor tab with SurveyJS Forms Add-On, in the Static analysis panel under the JSON editor of the Config tab without the add-on. The form still saves; Save then says "Form saved with N issues", lists the first ones and offers "Review and fix" (opens the JSON editor at the first issue) and, when the AI chat is set up, "Fix with AI".
 - The list of checks is at the end of the SurveyJS JSON guide (surveyjs-get-json-guide). surveyjs-get-form returns the issues of the current JSON in `issues`; in the form editor's chat they are also in the context. When the person asks to "fix the issue" or "fix the errors", fix these.
 - A frequent one: a choice "Other" (or "None") while `showOtherItem` (`showNoneItem`) is on collides with the built-in item. Keep the built-in item and remove the choice; set `otherText` (`noneText`) to change its label.
 
@@ -58,7 +58,7 @@ Use this guide to answer "how do I…" questions about the plugin. Tell the user
 - Save & Resume lets respondents continue later; "Save partial entries" keeps unfinished multi-page forms (deleted after 30 days unless kept).
 - A blue count of unread entries and a yellow count of partial entries that will be deleted soon (within 5 days) are shown next to Entries in the WordPress admin menu (under SurveyJS Forms), next to Entries in the header at the top of the SurveyJS Forms screens (hover a count to see what it means, click it to open the entries of the first form that has them) and next to each form in the form switcher on the Entries screen.
 - Delete old entries: for the whole site in Settings, or per form on the Entries tab.
-- AI assistants read entries only when the site owner allows it: "Allow AI apps to read entries" on the AI MCP tab and "Allow the AI chat to read entries" on the AI Client tab, both off by default. Even then entries are read-only and uploaded files, signatures and passwords are never included. The AI chat then counts entries per form and period, summarizes and compares answers (on the Entries screen, the Dashboard of SurveyJS Forms Add-on or anywhere else); without it, it helps with export, filters and PDF.
+- AI assistants read entries only when the site owner allows it: "Allow AI apps to read entries" on the AI MCP tab and "Allow the AI chat to read entries" on the AI Client tab, both off by default. Even then entries are read-only and uploaded files, signatures and passwords are never included. The AI chat then counts entries per form and period, summarizes and compares answers (on the Entries screen, the Dashboard of SurveyJS Forms Add-On or anywhere else); without it, it helps with export, filters and PDF.
 
 ## Restrictions tab
 

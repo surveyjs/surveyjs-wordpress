@@ -4,7 +4,7 @@ SurveyJS Forms for WordPress is a WordPress plugin for contact forms, surveys, q
 
 The plugin has its own version number, separate from the SurveyJS libraries it ships (currently SurveyJS Form Library 3.2.8 in `libs/library/`).
 
-**SurveyJS Forms Add-on** is a free add-on downloaded from [surveyjs.io/wordpress](https://surveyjs.io/wordpress). It adds Survey Creator (the visual form designer), PDF export and analytics. Survey Creator moved from this plugin to the add-on in the first release after 2.5.7, because WordPress.org hosts only GPL-compatible code and Survey Creator is a commercial SurveyJS component.
+**SurveyJS Forms Add-On** is a free add-on downloaded from [surveyjs.io/wordpress](https://surveyjs.io/wordpress). It adds Survey Creator (the visual form designer), PDF export and analytics. Survey Creator moved from this plugin to the add-on in the first release after 2.5.7, because WordPress.org hosts only GPL-compatible code and Survey Creator is a commercial SurveyJS component.
 
 ## Features
 
@@ -142,7 +142,7 @@ See also the [featured demos](https://surveyjs.io/form-library/examples/overview
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-7.png?raw=true)
 
-**Free SurveyJS Forms Add-on: Survey Creator, the drag & drop form builder.**
+**Free SurveyJS Forms Add-On: Survey Creator, the drag & drop form builder.**
 
 ![](https://github.com/surveyjs/surveyjs-wordpress/blob/master/.wordpress-org/screenshot-8.png?raw=true)
 
@@ -182,11 +182,11 @@ composer require surveyjs/surveyjs-forms
 - Without `allow-plugins` for `composer/installers` the plugin ends up in `vendor/`, where WordPress doesn't load it.
 - `extra.installer-paths` in your root `composer.json` is needed only when plugins are not in `wp-content/plugins/`: Bedrock already has `web/app/plugins/{$name}/`, a WordPress VIP repository needs `plugins/{$name}/`.
 - The package replaces `wp-plugin/surveyjs` (WP Packages) and `wpackagist-plugin/surveyjs` (WPackagist), the same plugin under other names: if your root `composer.json` already requires one of them, Composer installs `surveyjs/surveyjs-forms` into the same `surveyjs/` folder instead.
-- For SurveyJS Forms Add-on too, require `surveyjs/surveyjs-forms-addon` instead: it installs both plugins with matching versions.
+- For SurveyJS Forms Add-On too, require `surveyjs/surveyjs-forms-addon` instead: it installs both plugins with matching versions.
 
-**SurveyJS Forms Add-on (optional)**
+**SurveyJS Forms Add-On (optional)**
 
-Download the zip from [surveyjs.io/wordpress](https://surveyjs.io/wordpress) (also linked from the **Get the Free Add-on** menu item) and install it with Upload Plugin. The add-on requires SurveyJS Forms. On Multisite, network-activate the add-on.
+Download the zip from [surveyjs.io/wordpress](https://surveyjs.io/wordpress) (also linked from the **Get the Free Add-On** menu item) and install it with Upload Plugin. The add-on requires SurveyJS Forms. On Multisite, network-activate the add-on.
 
 **Protect uploaded files on Nginx**
 
@@ -215,17 +215,17 @@ add_filter( 'vip_files_acl_file_visibility', function ( $visibility, $file_path 
 
 Without it the files stay protected by their random names and by answers linking to the permission check instead of the file.
 
-## Updates (SurveyJS Forms and SurveyJS Forms Add-on)
+## Updates (SurveyJS Forms and SurveyJS Forms Add-On)
 
-SurveyJS Forms and SurveyJS Forms Add-on are always released together, with the same version number. That number is the plugins' own and is separate from the version of the SurveyJS libraries they ship. Releases are backward compatible, so always install the latest versions.
+SurveyJS Forms and SurveyJS Forms Add-On are always released together, with the same version number. That number is the plugins' own and is separate from the version of the SurveyJS libraries they ship. Releases are backward compatible, so always install the latest versions.
 
 - **SurveyJS Forms** updates from the WordPress.org directory as usual: manually or with WordPress auto-updates.
-- **SurveyJS Forms Add-on** is not in the directory and follows SurveyJS Forms. When SurveyJS Forms is updated (single, bulk or auto-update) and the update succeeds, the add-on downloads the latest zip from surveyjs.io at the end of the same request and installs itself over the old copy. The add-on stays active. While a SurveyJS Forms update is pending, its row on the Plugins screen says "SurveyJS Forms Add-on will be updated to the same version automatically." After an update on the Plugins screen, the add-on row shows the new version without a page reload.
+- **SurveyJS Forms Add-On** is not in the directory and follows SurveyJS Forms. When SurveyJS Forms is updated (single, bulk or auto-update) and the update succeeds, the add-on downloads the latest zip from surveyjs.io at the end of the same request and installs itself over the old copy. The add-on stays active. While a SurveyJS Forms update is pending, its row on the Plugins screen says "SurveyJS Forms Add-On will be updated to the same version automatically." After an update on the Plugins screen, the add-on row shows the new version without a page reload.
 - **No information about your site is sent**: the download is a plain request with the user agent `SurveyJS-Forms-Addon/<version>`.
 - **A failed add-on download never affects the SurveyJS Forms update.** The error is saved and shown in the version notice.
 - **Version notice.** When the versions differ, the add-on shows a notice on all admin pages with one button, for the older plugin only:
   - SurveyJS Forms older: "Please update SurveyJS Forms" with the button **Update SurveyJS Forms** (the standard update from the directory).
-  - SurveyJS Forms Add-on older (the download failed, or an old add-on zip was installed by hand): "Please update SurveyJS Forms Add-on" with the button **Update SurveyJS Forms Add-on**, the last error if any, and **Download from surveyjs.io** as a fallback.
+  - SurveyJS Forms Add-On older (the download failed, or an old add-on zip was installed by hand): "Please update SurveyJS Forms Add-On" with the button **Update SurveyJS Forms Add-On**, the last error if any, and **Download from surveyjs.io** as a fallback.
 
   Nothing is turned off while the versions differ.
 - **Self-updating of the add-on is turned off** on WordPress VIP, when the add-on is installed with Composer (then `composer update surveyjs/surveyjs-forms-addon --with-dependencies` updates both plugins), when file changes are not allowed (`DISALLOW_FILE_MODS`), with `define( 'SURVEYJS_ADDON_DISABLE_UPDATES', true );` or with the filter `surveyjs_addon_self_update` returning `false`. Then the add-on never downloads anything, the notice has no add-on update button, and both plugins are updated in your code repository.
@@ -235,7 +235,7 @@ SurveyJS Forms and SurveyJS Forms Add-on are always released together, with the 
 
 ## For developers
 
-### Hooks for SurveyJS Forms Add-on
+### Hooks for SurveyJS Forms Add-On
 
 SurveyJS Forms owns all data (the `sjs_form` post type and the `{prefix}sjs_results` table) and exposes generic hooks; the add-on adds its features through them. Without anything hooked in, the plugin behaves as before. The full contract (constants, admin pages, the `window.surveyjsEditor` JavaScript API, every hook with its arguments) is described in the add-on repository's DEVELOPMENT.md, section "Developer: the extension contract in SurveyJS Forms".
 
@@ -351,13 +351,13 @@ All of them are optional; form answers are never sent to them, except to Akismet
 - **SurveyJS documentation MCP server** (`https://mcp.surveyjs.io/mcp`, Streamable HTTP, no auth): only when the AI connection is on and a connected AI app calls `surveyjs-search-docs` or `surveyjs-find-api-docs`. The search words (or class and property name) are sent with `wp_safe_remote_post()`; nothing about the site. URL filter: `surveyjs_ai_docs_server_url`.
 - **AI apps (MCP)** and **your AI provider** (AI chat: Anthropic, OpenAI or Google): only when the AI connection is on or a provider is connected. They receive the forms and settings the AI reads; the chat also sends your messages and attached files; entries only when reading entries is allowed. The provider's own terms apply.
 - **Voice input** in the AI chat uses the browser's speech recognition, which may send the audio to the browser maker (Google in Chrome, Microsoft in Edge, Apple in Safari). SurveyJS Forms never receives the audio.
-- **SurveyJS Forms Add-on page** (surveyjs.io/wordpress): the Get the Free Add-on links carry the admin URL and where the link was clicked (`utm_medium`).
+- **SurveyJS Forms Add-On page** (surveyjs.io/wordpress): the Get the Free Add-On links carry the admin URL and where the link was clicked (`utm_medium`).
 - **Google reCAPTCHA**, **Cloudflare Turnstile** and **hCaptcha**: only when chosen in Settings and turned on for a form. See "External services" in `readme.txt`.
 - **Akismet** (through the Akismet plugin's `Akismet::http_post()`): only when Akismet is active and connected and "Check entries with Akismet" is on for a form. The respondent's name, email, website and text answers, IP address and user agent are sent.
 - **Slack** (`https://hooks.slack.com/services/…`): only when an administrator connects a Slack incoming webhook on Settings > Integrations (a short "connected" message is posted then and on Test) and adds a Slack integration to a form. The message with the heading, the answers chosen in its text and a link to the entry is sent for each entry. [Terms](https://slack.com/terms-of-service), [Privacy Policy](https://slack.com/trust/privacy/privacy-policy).
 - **Mailchimp** (`https://<dc>.api.mailchimp.com/3.0`): only when an administrator connects a Mailchimp API key and adds a Mailchimp integration to a form. Connecting reads the account name and email; the form editor reads the audiences and their merge fields; each entry sends the respondent's email, the mapped merge fields and the tags. [Terms](https://mailchimp.com/legal/terms/), [Privacy Policy](https://www.intuit.com/privacy/statement/).
 - **Zapier** (`https://hooks.zapier.com/…`): only when an administrator creates an API key on Settings > Integrations and turns on a Zap of the SurveyJS Forms app for a form. Each entry of that form is posted to the Zap: the form, entry ID, date and admin link, the site name and address, and all answers with file links. [Terms](https://zapier.com/legal), [Privacy Policy](https://zapier.com/privacy).
-- **SurveyJS Forms Add-on** downloads its updates from surveyjs.io (see [Updates](#updates-surveyjs-forms-and-surveyjs-forms-add-on)).
+- **SurveyJS Forms Add-On** downloads its updates from surveyjs.io (see [Updates](#updates-surveyjs-forms-and-surveyjs-forms-add-on)).
 
 ### UI Builder messages
 
@@ -386,7 +386,7 @@ UI Builder messages have `source: "surveyjs-ui-builder"`, editor messages `sourc
 - `reset.sh [mode]` copies SurveyJS Forms from the `git/surveyjs-wordpress` working tree and the add-on from the `git/surveyjs-wordpress-addon` working tree into the site, offers SurveyJS Forms with the version `<current>.1` as an update, and serves an add-on zip with the same version instead of the surveyjs.io download. Modes:
   - no mode: both plugins have the same version; update SurveyJS Forms and check that the add-on follows.
   - `base-older`: the installed add-on gets the version 9.9.9, so the notice asks to update SurveyJS Forms.
-  - `pro-older`: the installed add-on gets the version 0.0.1, so the notice asks to update SurveyJS Forms Add-on.
+  - `pro-older`: the installed add-on gets the version 0.0.1, so the notice asks to update SurveyJS Forms Add-On.
 - Failures are simulated with the site options `pro_update_test_bad_download` (the add-on download fails), `pro_update_test_no_loopback`, `pro_update_test_no_offer`; `pro_update_test_use_staging` downloads the add-on from the `SURVEYJS_SITE_URL` set in `docker-compose.yml` instead of the local zip. The add-on downloads are logged to `wp-content/uploads/pro-update-test/requests.log` in the container.
 
 ## Licensing
@@ -395,7 +395,7 @@ SurveyJS Forms is free software, licensed under the [GNU General Public License,
 
 The plugin includes the MIT-licensed SurveyJS Form Library, which renders the forms, and other open-source libraries (markdown-it, Monaco Editor). Each keeps its own GPL-compatible license; see the list in [LICENSE.md](LICENSE.md).
 
-Survey Creator (the visual form builder), PDF Generator and Dashboard are commercial SurveyJS libraries and are not part of this plugin. The free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress) adds them to WordPress under its own license. To use these libraries in your own applications outside WordPress, you need a [SurveyJS developer license](https://surveyjs.io/licensing).
+Survey Creator (the visual form builder), PDF Generator and Dashboard are commercial SurveyJS libraries and are not part of this plugin. The free [SurveyJS Forms Add-On](https://surveyjs.io/wordpress) adds them to WordPress under its own license. To use these libraries in your own applications outside WordPress, you need a [SurveyJS developer license](https://surveyjs.io/licensing).
 
 ## Release Notes
 

@@ -9,7 +9,7 @@ class SurveyJS_SettingsPage {
 
     // The settings are split into tabs. A tab's form posts only its own fields, so saving one tab must keep the
     // values of the others: the keys of this plugin's option that each tab owns (the rest of the option is kept as
-    // saved), and the sections each tab shows. Sections of other plugins (the Add-on) go to the Add-on tab.
+    // saved), and the sections each tab shows. Sections of other plugins (the Add-On) go to the Add-On tab.
     const TAB_KEYS = array(
         'general' => array( 'store_ip', SurveyJS_Form_Stats::SETTING, 'entry_retention_days', 'uninstall_data' ),
         'spam'    => array( 'captcha_type', 'captcha_site_key', 'captcha_secret_key', 'captcha_threshold', SurveyJS_Spam::STOP_WORDS_SETTING ),
@@ -40,8 +40,8 @@ class SurveyJS_SettingsPage {
 	}
 
 	// options.php saves every option of the group and empties the ones the form did not post, so on a tab only the
-	// options of that tab are saved: this plugin's option on General and Spam Protection, the others (the Add-on's)
-	// on the Add-on tab. It only narrows the list: options.php checks the nonce of the form before it saves anything.
+	// options of that tab are saved: this plugin's option on General and Spam Protection, the others (the Add-On's)
+	// on the Add-On tab. It only narrows the list: options.php checks the nonce of the form before it saves anything.
 	public static function allowed_options( $allowed ) {
 		$tab = sanitize_key( wp_unslash( $_POST[ self::TAB_FIELD ] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- only narrows what options.php saves after its own nonce check.
 		$page = sanitize_text_field( wp_unslash( $_POST['option_page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -55,7 +55,7 @@ class SurveyJS_SettingsPage {
 		return $allowed;
 	}
 
-	// Tab slug => label of the tabs with settings fields; the Add-on tab only when another plugin added a section.
+	// Tab slug => label of the tabs with settings fields; the Add-On tab only when another plugin added a section.
 	private static function field_tabs() {
 		global $wp_settings_sections;
 		$tabs = array(
@@ -64,7 +64,7 @@ class SurveyJS_SettingsPage {
 		);
 		foreach ( array_keys( (array) ( $wp_settings_sections[ self::PAGE ] ?? array() ) ) as $id ) {
 			if ( ! isset( self::TAB_SECTIONS[ $id ] ) ) {
-				$tabs[ self::ADDON_TAB ] = __( 'Add-on', 'surveyjs' );
+				$tabs[ self::ADDON_TAB ] = __( 'Add-On', 'surveyjs' );
 			}
 		}
 		return $tabs;
@@ -87,7 +87,7 @@ class SurveyJS_SettingsPage {
 	}
 
 	// do_settings_sections(), with each section's settings in a card of its own (this plugin's sections and the
-	// Add-on's); the section title and text stay on the page background, above the card.
+	// Add-On's); the section title and text stay on the page background, above the card.
 	private static function render_sections( $page, $tab ) {
 		global $wp_settings_sections, $wp_settings_fields;
 		foreach ( (array) ( $wp_settings_sections[ $page ] ?? array() ) as $section ) {

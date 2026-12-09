@@ -37,7 +37,7 @@ class SurveyJS_Upsell {
             return;
         }
         // A full URL as the slug makes WordPress print it as the menu link href instead of an admin.php?page= link.
-        add_submenu_page( $parent_slug, esc_html__( 'Get the Free Add-on', 'surveyjs' ), esc_html__( 'Get the Free Add-on', 'surveyjs' ), $capability, esc_url( self::url( 'admin-menu' ) ) );
+        add_submenu_page( $parent_slug, esc_html__( 'Get the Free Add-On', 'surveyjs' ), esc_html__( 'Get the Free Add-On', 'surveyjs' ), $capability, esc_url( self::url( 'admin-menu' ) ) );
         global $submenu;
         if ( ! empty( $submenu[ $parent_slug ] ) ) {
             end( $submenu[ $parent_slug ] );

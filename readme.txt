@@ -56,8 +56,8 @@ GDPR consent checkbox, automatic deletion of old entries, WordPress personal dat
 = Switch from another form plugin =
 Import forms from WPForms, Contact Form 7, Ninja Forms, Fluent Forms and Gravity Forms, with their entries where available. A Gravity Forms export file works without Gravity Forms installed. SurveyJS JSON forms import from files, a zip or pasted text.
 
-= Drag & drop designer: free SurveyJS Forms Add-on =
-The free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress) adds Survey Creator, the drag & drop form builder, plus PDF export, charts and a dashboard. Without it, edit forms in the built-in JSON editor with live preview, or use the [form builder demo](https://surveyjs.io/wordpress/form-builder) on SurveyJS website.
+= Drag & drop designer: free SurveyJS Forms Add-On =
+The free [SurveyJS Forms Add-On](https://surveyjs.io/wordpress) adds Survey Creator, the drag & drop form builder, plus PDF export, charts and a dashboard. Without it, edit forms in the built-in JSON editor with live preview, or use the [form builder demo](https://surveyjs.io/wordpress/form-builder) on SurveyJS website.
 
 == Installation ==
 
@@ -65,7 +65,7 @@ The free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress) adds Survey Crea
 2. Open SurveyJS Forms > Add New Form and pick a template, a blank form or Create with AI. The AI chat first needs WordPress 7.0+ and your AI provider's API key: see SurveyJS Forms > Settings > AI Client.
 3. Add the form to a page with the SurveyJS Forms block or the `[surveyjs id="1"]` shortcode.
 
-Optional: install the free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress) for drag & drop editing, PDF export and charts.
+Optional: install the free [SurveyJS Forms Add-On](https://surveyjs.io/wordpress) for drag & drop editing, PDF export and charts.
 
 == External services ==
 
@@ -73,7 +73,7 @@ Nothing is sent until you turn a service on or click its button. Form answers ar
 
 * **SurveyJS UI Builder** (surveyjs.io): when you click **Open in free UI Builder**, the form JSON, theme, form ID and name and your Privacy Policy address are sent to the online editor.
 * **SurveyJS documentation search** (mcp.surveyjs.io): when a connected AI app searches the docs, only the search words are sent.
-* **SurveyJS Forms Add-on page** (surveyjs.io/wordpress): add-on links carry your admin URL and where you clicked.
+* **SurveyJS Forms Add-On page** (surveyjs.io/wordpress): add-on links carry your admin URL and where you clicked.
 * SurveyJS services are provided by Devsoft Baltic OÜ: [Terms](https://surveyjs.io/terms-use), [Privacy](https://surveyjs.io/privacy-policy).
 * **AI apps (MCP)** and **your AI provider** (AI chat) receive the forms and settings the AI reads; in the chat also your messages and attached files; entries only if you allow it. [Anthropic](https://www.anthropic.com/legal/privacy), [OpenAI](https://openai.com/policies/privacy-policy/), [Google](https://policies.google.com/privacy).
 * **Voice input** in the AI chat uses your browser's speech recognition, which may send audio to the browser maker: [Google](https://policies.google.com/privacy), [Microsoft](https://privacy.microsoft.com/privacystatement), [Apple](https://www.apple.com/legal/privacy/).
@@ -86,10 +86,10 @@ Nothing is sent until you turn a service on or click its button. Form answers ar
 == Frequently Asked Questions ==
 
 = Is SurveyJS Forms free? =
-Yes. Every feature on this page is free, with no limits on forms or entries. The SurveyJS Forms Add-on is free too if used as provided.
+Yes. Every feature on this page is free, with no limits on forms or entries. The SurveyJS Forms Add-On is free too if used as provided.
 
 = Where is the drag & drop form builder? =
-Survey Creator has moved to the free [SurveyJS Forms Add-on](https://surveyjs.io/wordpress). Your forms and entries are not affected.
+Survey Creator has moved to the free [SurveyJS Forms Add-On](https://surveyjs.io/wordpress). Your forms and entries are not affected.
 
 = Can I move my forms from Contact Form 7, WPForms or Gravity Forms? =
 Yes, with SurveyJS Forms > Import, which also handles Ninja Forms and Fluent Forms. Entries come along where the old plugin stored them.
@@ -112,7 +112,7 @@ Use the form's **Theme** tab, or add `!important` to your CSS rule.
 5. Integrations: send each entry to Slack, with tags and conditions.
 6. Add New Form: templates by category, Create with AI and your own templates.
 7. AI Client settings: connect your AI provider.
-8. Free SurveyJS Forms Add-on: Survey Creator, the drag & drop form builder.
+8. Free SurveyJS Forms Add-On: Survey Creator, the drag & drop form builder.
 
 == Changelog ==
 
@@ -144,4 +144,4 @@ The plugin has been rebuilt on SurveyJS Form Library v3.2.8 and includes the lib
 == Upgrade Notice ==
 
 = 3.0.0 =
-Survey Creator has moved to the free SurveyJS Forms Add-on (surveyjs.io/wordpress). Your forms and entries are not affected. New: create forms with AI, email notifications, templates, integrations and spam protection.
+Survey Creator has moved to the free SurveyJS Forms Add-On (surveyjs.io/wordpress). Your forms and entries are not affected. New: create forms with AI, email notifications, templates, integrations and spam protection.

@@ -146,7 +146,7 @@ class SurveyJS_Guard {
         }
         $add_on = (bool) array_filter( array_column( self::$failures, 'add_on' ) );
         $message = $add_on
-            ? __( 'SurveyJS Forms skipped part of SurveyJS Forms Add-on because of an error, so this page may miss some of its features. Update SurveyJS Forms and SurveyJS Forms Add-on to their latest versions.', 'surveyjs' )
+            ? __( 'SurveyJS Forms skipped part of SurveyJS Forms Add-On because of an error, so this page may miss some of its features. Update SurveyJS Forms and SurveyJS Forms Add-On to their latest versions.', 'surveyjs' )
             : __( 'SurveyJS Forms skipped one of its features because of an error, so this page may miss it. Update SurveyJS Forms to its latest version.', 'surveyjs' );
         ?>
         <div class="notice notice-warning surveyjs-guard-notice">

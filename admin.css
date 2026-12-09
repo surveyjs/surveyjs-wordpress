@@ -265,9 +265,9 @@
     }
 }
 
-/* Get the Free Add-on button (header, Getting Started checklist, add-on card): a WP .button (size, radius, padding, focus shape as .button-primary) in the SurveyJS brand green
+/* Get the Free Add-On button (header, Getting Started checklist, add-on card): a WP .button (size, radius, padding, focus shape as .button-primary) in the SurveyJS brand green
    (#19b394, the Survey Creator primary color) instead of the theme color; hover and active are 10% and 20%
-   darker. The Get the Free Add-on item in the admin menu uses the same green. */
+   darker. The Get the Free Add-On item in the admin menu uses the same green. */
 .wp-core-ui .button.wp-sjs-button-addon {
     border-color: #19b394;
     background: #19b394;

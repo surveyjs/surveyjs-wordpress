@@ -17,7 +17,7 @@ test.describe("hook guard", () => {
     expect(result.failures).toEqual([{ hook: "admin_bar_menu", callback: "SurveyJS_Addon_Dashboard::add_admin_bar_item", add_on: true }]);
     expect(log).toContain('Class "SurveyJS_Admin_Bar" not found');
     expect(log.match(/SurveyJS Forms: /g)).toHaveLength(1);
-    expect(output).toContain("skipped part of SurveyJS Forms Add-on");
+    expect(output).toContain("skipped part of SurveyJS Forms Add-On");
   });
 
   test("a failing filter of the plugin returns the value unchanged and later filters still run", () => {

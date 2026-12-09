@@ -1,5 +1,5 @@
 /* Form editor header: the action buttons stay on the title's line. When they don't fit next to the title, they
-   go one by one into a "…" menu before Save, least needed first: Save as Template, Embed, Full screen (Add-on),
+   go one by one into a "…" menu before Save, least needed first: Save as Template, Embed, Full screen (Add-On),
    Full preview, AI assistant. Save always stays. A hidden button keeps working: its menu item clicks it.
    The title gets at least 200px (or its full width when shorter) and ends with an ellipsis below that. */
 (function () {
@@ -175,7 +175,7 @@
         frame = window.requestAnimationFrame(layout);
     }
     new ResizeObserver(schedule).observe(header);
-    // The Add-on (Full screen) and the AI chat (AI assistant) add their buttons later; labels change too.
+    // The Add-On (Full screen) and the AI chat (AI assistant) add their buttons later; labels change too.
     // Changes inside the "…" menu itself (filling it) are not a reason to lay out again.
     new MutationObserver(function (records) {
         if (!busy && records.some(function (record) {

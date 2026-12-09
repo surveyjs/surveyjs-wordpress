@@ -207,13 +207,13 @@ JS
                 'description' => __( 'A free add-on with the full feature set: design forms visually right in the form editor, see answers as charts and export entries to PDF.', 'surveyjs' ),
                 'url'         => SurveyJS_Upsell::url( 'checklist' ),
                 'external'    => true,
-                'action'      => __( 'Download Add-on', 'surveyjs' ),
+                'action'      => __( 'Download Add-On', 'surveyjs' ),
                 // Two things to do by hand: WordPress.org plugins may not install another plugin themselves.
                 'substeps'    => array(
                     array(
                         'text'     => __( 'Download the plugin file from surveyjs.io.', 'surveyjs' ),
                         'url'      => SurveyJS_Upsell::url( 'checklist' ),
-                        'action'   => __( 'Download Add-on', 'surveyjs' ),
+                        'action'   => __( 'Download Add-On', 'surveyjs' ),
                         'class'    => 'wp-sjs-button-addon',
                         'external' => true,
                     ),
@@ -287,7 +287,7 @@ JS
     }
 
     private static function titles() {
-        return ( self::has_addon_step() ? array( 'addon' => __( 'Install SurveyJS Forms Add-on', 'surveyjs' ) ) : array() ) + array(
+        return ( self::has_addon_step() ? array( 'addon' => __( 'Install SurveyJS Forms Add-On', 'surveyjs' ) ) : array() ) + array(
             'form'         => __( 'Create a form', 'surveyjs' ),
             'placement'    => __( 'Add the form to a page', 'surveyjs' ),
             'notification' => __( 'Set up an email notification', 'surveyjs' ),

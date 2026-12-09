@@ -1,5 +1,5 @@
-/* Settings > General, Spam Protection and Add-on.
-   - Auto tabs (General, Add-on): a setting is saved as soon as it changes: checkboxes and selects at once, fields
+/* Settings > General, Spam Protection and Add-On.
+   - Auto tabs (General, Add-On): a setting is saved as soon as it changes: checkboxes and selects at once, fields
      when you leave them or press Enter. A snackbar says it was saved. The Save Changes button is hidden.
    - Manual tabs (Spam Protection: the CAPTCHA service and its keys only work together): a Save button next to the
      title of each section, shown only while something in that section is changed.

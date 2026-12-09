@@ -50,7 +50,7 @@ if ( 'clear' === $command ) {
     // An integration of a service whose add-on is inactive: saving the form from the editor must keep it as stored.
     $form = SurveyJS_Forms::find( (int) $argv[2] );
     $settings = SurveyJS_Form_Settings::get( $form );
-    $stored = array( 'id' => 'iaddon', 'name' => 'Add-on CRM', 'enabled' => true, 'service' => 'e2e_addon', 'connection' => 'cx', 'template' => "Line 1\nLine 2 %20 <b>" );
+    $stored = array( 'id' => 'iaddon', 'name' => 'Add-On CRM', 'enabled' => true, 'service' => 'e2e_addon', 'connection' => 'cx', 'template' => "Line 1\nLine 2 %20 <b>" );
     $settings['integrations'][] = $stored;
     SurveyJS_Forms::update( $form->id, array( 'settings' => wp_json_encode( $settings ) ) );
     $form = SurveyJS_Forms::find( $form->id );

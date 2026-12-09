@@ -860,7 +860,7 @@ body.wp-core-ui .monaco-editor :where(.button, .monaco-custom-toggle, input):foc
 }
 
 /* Above the admin bar (99999) and SurveyJS popups (2000). The extra classes outrank rules that hide the preview
-   on some tabs, such as those of SurveyJS Forms Add-on, which load later. */
+   on some tabs, such as those of SurveyJS Forms Add-On, which load later. */
 .wp-sjs-editor.wp-sjs-editor--full-preview .wp-sjs-editor__columns > .wp-sjs-editor__preview {
     display: flex;
     position: fixed;
@@ -1175,7 +1175,7 @@ body.wp-sjs-editor-full-preview-open {
 }
 
 /* Settings tabs of the form editor (Email, Webhooks, Entries, Restrictions, Spam Protection, Advanced, the
-   Add-on's PDF): sections on the page background, no cards.
+   Add-On's PDF): sections on the page background, no cards.
    - A section is a top-level row: its title (14px semibold) and 8px under it the checkbox or field.
      Sections are 16px above and below a 1px #dcdcde line.
    - The settings a checkbox turns on (rows with data-enabled-by) are hidden while it is off and sit under it,
